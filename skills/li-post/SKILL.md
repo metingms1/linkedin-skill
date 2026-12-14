@@ -77,7 +77,7 @@ POST FERTIG
 Hook:      #17 Zeitanker
 Länge:     1.140 Zeichen
 Humanizer: 6 KI-Spuren entfernt, Mensch-Wert 84 BESTANDEN
-Posten am: Dienstag, 8:15 Uhr (aus deinem Plan)
+Posten am: Dienstag, 8:15 Uhr (aus deinem Plan, sonst ein Vorschlag: Di bis Do, 7:30 bis 9 Uhr)
 
 Antworte „ja“, dann trage ich ihn ins Log ein. Oder sag mir, was ich ändern soll.
 ```

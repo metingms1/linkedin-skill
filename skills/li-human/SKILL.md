@@ -20,9 +20,12 @@ python3 detect.py entwurf.txt                    # bewerten, fünf Prüfungen
 python3 detect.py vorher.txt nachher.txt         # Unterschied belegen
 ```
 
+Die Skripte liegen im Ordner dieses Skills (meist `~/.claude/skills/li-human/`).
+Ruf sie mit vollem Pfad auf, wenn du in einem anderen Ordner arbeitest.
+
 Beide lesen `slop.json`. Das ist die deutsche Wortliste: über 80 typische
 KI-Floskeln mit Ersatz in Alltagsdeutsch, 17 Arten unsichtbarer Zeichen,
-10 typografische Ersetzungen und 15 KI-Satzmuster. Die Datei gehört dem Nutzer.
+10 typografische Ersetzungen und 21 KI-Satzmuster. Die Datei gehört dem Nutzer.
 Benutzt er ein Wort gern, das die Liste entfernt, wird es aus der Datei gelöscht.
 
 ## Was automatisch behoben wird
@@ -58,6 +61,12 @@ Urteilsvermögen braucht:
 - Reflex-Fragen zum Mitmachen: „Was denkt ihr?“, „Wer kennt's?“
 - „Es ist wichtig zu beachten“, „Tauchen wir ein“, „Fazit:“
 - Alle Sätze gleich lang
+
+Erfinde nie Zahlen, Beispiele oder Fakten, nur um KONKRETHEIT zu heben. Fehlt
+eine echte Zahl, schreib `{{deine Zahl}}`: Der Platzhalter zählt als konkrete
+Angabe, und der Nutzer trägt die echte Zahl ein. Kurze Sätze sind gut, nur nicht
+alle gleich kurz: Ein längerer Satz dazwischen reicht. Bei sehr kurzen Texten
+(Headline, Kommentar) werden nur die Prüfungen gezählt, die dort etwas aussagen.
 
 Diese Liste ist deine Aufgabe. Jede markierte Zeile von Hand umschreiben, die
 Aussage bleibt gleich, dann `detect.py` noch mal laufen lassen. Genau dieser

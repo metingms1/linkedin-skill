@@ -297,16 +297,6 @@
       "suffix": true
     },
     {
-      "find": "Gamechanger",
-      "replace": "großer Schritt",
-      "family": "substantive"
-    },
-    {
-      "find": "Game-Changer",
-      "replace": "großer Schritt",
-      "family": "substantive"
-    },
-    {
       "find": "Mehrwert",
       "replace": "Nutzen",
       "family": "substantive"
@@ -327,16 +317,6 @@
       "family": "substantive"
     },
     {
-      "find": "beleuchten",
-      "replace": "anschauen",
-      "family": "verben"
-    },
-    {
-      "find": "beleuchtet",
-      "replace": "schaut an",
-      "family": "verben"
-    },
-    {
       "find": "eintauchen",
       "replace": "einsteigen",
       "family": "verben"
@@ -349,16 +329,6 @@
     {
       "find": "unterstreichen",
       "replace": "zeigen",
-      "family": "verben"
-    },
-    {
-      "find": "fungiert als",
-      "replace": "ist",
-      "family": "verben"
-    },
-    {
-      "find": "fungieren als",
-      "replace": "sind",
       "family": "verben"
     }
   ],
@@ -381,11 +351,6 @@
     {
       "find": "in unserer schnelllebigen Welt",
       "replace": "heute",
-      "family": "einstiege"
-    },
-    {
-      "find": "in Zeiten von",
-      "replace": "mit",
       "family": "einstiege"
     },
     {
@@ -446,21 +411,6 @@
     {
       "find": "Mehrwert schaffen",
       "replace": "helfen",
-      "family": "floskeln"
-    },
-    {
-      "find": "meine Reise",
-      "replace": "mein Weg",
-      "family": "floskeln"
-    },
-    {
-      "find": "unsere Reise",
-      "replace": "unser Weg",
-      "family": "floskeln"
-    },
-    {
-      "find": "deine Reise",
-      "replace": "dein Weg",
       "family": "floskeln"
     },
     {
@@ -577,6 +527,46 @@
       "find": "das volle Potenzial ausschöpfen",
       "replace": "alles rausholen",
       "family": "floskeln"
+    },
+    {
+      "find": "ein Gamechanger",
+      "replace": "ein großer Schritt",
+      "family": "floskeln"
+    },
+    {
+      "find": "einen Gamechanger",
+      "replace": "einen großen Schritt",
+      "family": "floskeln"
+    },
+    {
+      "find": "der Gamechanger",
+      "replace": "der große Schritt",
+      "family": "floskeln"
+    },
+    {
+      "find": "den Gamechanger",
+      "replace": "den großen Schritt",
+      "family": "floskeln"
+    },
+    {
+      "find": "zum Gamechanger",
+      "replace": "zum großen Schritt",
+      "family": "floskeln"
+    },
+    {
+      "find": "ein Game-Changer",
+      "replace": "ein großer Schritt",
+      "family": "floskeln"
+    },
+    {
+      "find": "einen echten Gamechanger",
+      "replace": "einen großen Schritt",
+      "family": "floskeln"
+    },
+    {
+      "find": "der echte Gamechanger",
+      "replace": "der große Schritt",
+      "family": "floskeln"
     }
   ],
   "structures": [
@@ -594,8 +584,8 @@
     },
     {
       "id": "das-ergebnis",
-      "regex": "(?i)^\\s*(?:das ergebnis|der clou|das beste|der haken|der trick|die lösung)\\?\\s*$",
-      "name": "Inszenierte Ein-Wort-Frage als eigene Zeile",
+      "regex": "(?im)(?:^|[.!:]\\s+)(?:das ergebnis|der clou|das beste|der haken|der trick|die lösung|die antwort)\\?",
+      "name": "Inszenierte Frage („Das Ergebnis?“)",
       "fix": "Direkt im Satz beantworten, statt eine Enthüllung aufzubauen."
     },
     {
@@ -606,7 +596,7 @@
     },
     {
       "id": "dreier",
-      "regex": "(?i)\\b(?:\\w+ ){0,2}\\w+, (?:\\w+ ){0,2}\\w+ und (?:\\w+ ){0,2}\\w+[.!]",
+      "regex": "(?i)\\b(?:\\w+ )?\\w+, (?:\\w+ )?\\w+ und (?:\\w+ )?\\w+[.!]|\\b(?:\\w+ )?\\w+, (?:\\w+ )?\\w+, (?:\\w+ )?\\w+\\.",
       "name": "Dreier-Aufzählung",
       "fix": "Zwei Dinge oder vier. Drei ist der Standard-Takt der KI."
     },
@@ -636,7 +626,7 @@
     },
     {
       "id": "engagement",
-      "regex": "(?i)(?:was denkt ihr|wie seht ihr das|seht ihr das auch so|wer kennt(?:'s| das)|eure meinung|stimmt ihr zu|was meint ihr)\\s*\\??\\s*$",
+      "regex": "(?i)(?:was denkt ihr|wie seht ihr das|seht ihr das auch so|wer kennt(?:'s| das)|eure meinung|stimmt ihr zu|was meint ihr)\\s*\\??(?:\\s*#[\\wäöüÄÖÜß]+)*\\s*$",
       "name": "Reflex-Frage zum Mitmachen",
       "fix": "Stell eine Frage, die nur du stellen kannst, zu genau dem Thema darüber."
     },
@@ -669,6 +659,42 @@
       "regex": "(?i)\\bich hoffe, (?:das|dies) hilft\\b|\\bgroßartige frage\\b",
       "name": "Chatbot-Höflichkeit",
       "fix": "Streichen."
+    },
+    {
+      "id": "rolle",
+      "regex": "(?i)\\beine (?:zentrale|entscheidende|wichtige|große|tragende) rolle\\b",
+      "name": "„… spielt eine zentrale Rolle“",
+      "fix": "Sag direkt, was es bewirkt, mit einem Beispiel."
+    },
+    {
+      "id": "gamechanger",
+      "regex": "(?i)\\bgame-?changer\\b",
+      "name": "„Gamechanger“",
+      "fix": "Sag, was sich konkret ändert, statt es zu benennen."
+    },
+    {
+      "id": "zeiten-von",
+      "regex": "(?i)\\bin zeiten (?:von|wie diesen)\\b",
+      "name": "„In Zeiten von …“",
+      "fix": "Mit dem konkreten Fall anfangen."
+    },
+    {
+      "id": "fungiert",
+      "regex": "(?i)\\bfungier(?:t|en) als\\b",
+      "name": "„fungiert als“",
+      "fix": "Ein schlichtes Verb nehmen: ist, dient, hilft."
+    },
+    {
+      "id": "reise",
+      "regex": "(?i)\\b(?:meine|unsere|deine|eure) reise\\b(?! nach| in| zu| durch)",
+      "name": "„meine Reise“ als Bild für Karriere oder Entwicklung",
+      "fix": "Sag, was passiert ist. „Reise“ nur für echte Reisen."
+    },
+    {
+      "id": "beleuchten",
+      "regex": "(?i)\\bbeleucht(?:en|et|e)\\b",
+      "name": "„beleuchten“",
+      "fix": "Lieber: anschauen, erklären, zeigen."
     }
   ]
 }

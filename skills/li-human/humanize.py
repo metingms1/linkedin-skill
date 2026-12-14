@@ -110,8 +110,12 @@ def pass_typographic(text, lex):
             continue
         hits.append({"name": f"{ch} {entry['name']}", "count": n, "to": entry["to"].strip() or "(space)"})
         if ch == "—":
-            # " word — word " and "word—word" both collapse to a comma + space.
-            text = re.sub(r"\s*—\s*", ", ", text)
+            text = re.sub(r"(?<=\d)\s*—\s*(?=\d)", "-", text)   # 2020—2024 -> 2020-2024
+            # Zeilenumbrüche bleiben: Ein Strich am Zeilenende wird zum Komma,
+            # einer am Zeilenanfang verschwindet.
+            text = re.sub(r"[ \t]*—[ \t]*(?=\n|$)", ",", text)
+            text = re.sub(r"(?m)^([ \t]*)—[ \t]*", r"\1", text)
+            text = re.sub(r"[ \t]*—[ \t]*", ", ", text)
         elif ch == "–":
             text = re.sub(r"\s*–\s*(?=\d)", "-", text)      # 5–10  -> 5-10
             text = re.sub(r"\s+–\s+", ", ", text)            # used as em dash
@@ -229,7 +233,8 @@ def render_report(report, out=sys.stderr):
     if report["invisible"]:
         head("1. UNSICHTBARE ZEICHEN")
         for h in report["invisible"]:
-            print(f"  {h['count']:>3}x  {h['name']}  -> {h['action']}", file=out)
+            act = {"delete": "gelöscht", "space": "normales Leerzeichen"}.get(h['action'], h['action'])
+            print(f"  {h['count']:>3}x  {h['name']}  -> {act}", file=out)
     if report["typographic"]:
         head("2. TYPOGRAFIE")
         for h in report["typographic"]:
@@ -254,7 +259,7 @@ def main():
     ap.add_argument("-o", "--out", help="bereinigten Text in diese Datei schreiben")
     ap.add_argument("--report", action="store_true", help="zeigen, was geändert wurde")
     ap.add_argument("--json", action="store_true", help="{text, report} als JSON ausgeben")
-    ap.add_argument("--lexicon", default=LEX, help="path to slop.json")
+    ap.add_argument("--lexicon", default=LEX, help="Pfad zur Wortliste slop.json")
     args = ap.parse_args()
 
     raw = sys.stdin.read() if args.input == "-" else open(args.input, encoding="utf-8").read()

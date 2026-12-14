@@ -83,7 +83,7 @@ def check_burstiness(text):
     mean = statistics.mean(lens)
     cv = statistics.pstdev(lens) / mean if mean else 0
     score = scale(cv, human=0.70, machine=0.22)
-    return score, f"Streuung {cv:.2f} über {len(lens)} Sätze (Ziel 0,55+)"
+    return score, f"Streuung {cv:.2f} über {len(lens)} Sätze (Ziel 0,55+)".replace(".", ",", 1)
 
 
 def check_specificity(text):
@@ -92,11 +92,13 @@ def check_specificity(text):
     if len(w) < 25:
         return 50.0, "zu kurz zum Bewerten"
     per100 = 100 / len(w)
+    # {{deine Zahl}} ist eine echte Zahl, die der Nutzer noch einträgt: zählt mit.
     hits = (len(NUMBERS.findall(text)) + len(NUMBER_WORDS.findall(text))
+            + len(re.findall(r"\{\{[^}]+\}\}", text))
             + len(set(PROPER.findall(text))))
     density = hits * per100
     score = scale(density, human=4.5, machine=0.5)
-    return score, f"{hits} konkrete Angaben, {density:.1f} pro 100 Wörter (Ziel 3+)"
+    return score, f"{hits} konkrete Angaben, {density:.1f} pro 100 Wörter (Ziel 3+)".replace(".", ",")
 
 
 def check_slop(text, lex):
@@ -116,7 +118,7 @@ def check_slop(text, lex):
             found.append(entry["find"])
     density = hits * 100 / len(w)
     score = scale(density, human=0.0, machine=4.0)
-    detail = f"{hits} Floskeln, {density:.1f} pro 100 Wörter"
+    detail = f"{hits} Floskeln, {density:.1f} pro 100 Wörter".replace(".", ",")
     if found:
         detail += " (" + ", ".join(sorted(found)[:4]) + (", ..." if len(found) > 4 else "") + ")"
     return score, detail
@@ -166,7 +168,7 @@ def check_voice(text, lex):
         score -= 12
         names.append("uniform-bullets")
     detail = (f"{contractions:.1f} Alltagswörter, {person:.1f} ich/du/wir "
-              f"pro 100 Wörter, {tells} KI-Satzmuster")
+              f"pro 100 Wörter, {tells} KI-Satzmuster").replace(".", ",")
     if names:
         detail += " [" + ", ".join(names[:4]) + "]"
     return clamp(score), detail
@@ -182,7 +184,11 @@ def run(text, lex):
     results["FLOSKELN"] = check_slop(text, lex)
     results["FINGERABDRUCK"] = check_fingerprint(text)
     results["STIMME"] = check_voice(text, lex)
-    scores = [results[c][0] for c in CHECKS]
+    # Prüfungen, die bei kurzen Texten (Headline, Kommentar) nichts sagen,
+    # zählen nicht mit, sonst kann ein kurzer Text nie bestehen.
+    scores = [results[c][0] for c in CHECKS if not results[c][1].startswith("zu kurz")]
+    if not scores:
+        scores = [results[c][0] for c in CHECKS]
     # The weakest check drags the verdict: a detector only needs one signal.
     overall = statistics.mean(scores) * 0.6 + min(scores) * 0.4
     verdict = "BESTANDEN" if overall >= 70 and min(scores) >= 55 else (
@@ -213,10 +219,10 @@ def render(results, overall, verdict, label=None, out=sys.stdout):
 
 def main():
     ap = argparse.ArgumentParser(description="Bewertet, wie sehr ein Entwurf nach KI aussieht.")
-    ap.add_argument("input", nargs="?", default="-", help="file, or - for stdin")
-    ap.add_argument("compare", nargs="?", help="second file, to show before/after")
-    ap.add_argument("--json", action="store_true")
-    ap.add_argument("--lexicon", default=LEX)
+    ap.add_argument("input", nargs="?", default="-", help="Datei, oder - für die Eingabe")
+    ap.add_argument("compare", nargs="?", help="zweite Datei, für vorher/nachher")
+    ap.add_argument("--json", action="store_true", help="als JSON ausgeben")
+    ap.add_argument("--lexicon", default=LEX, help="Pfad zur Wortliste slop.json")
     args = ap.parse_args()
 
     lex = json.load(open(args.lexicon, encoding="utf-8"))

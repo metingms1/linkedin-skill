@@ -114,6 +114,8 @@ def pass_typographic(text, lex):
         elif ch == "–" and re.search(r"\s+–\s+(?!\d)", text):
             ziel = "Komma (zwischen Zahlen: -)"
         hits.append({"name": f"{ch} {entry['name']}", "count": n, "to": ziel})
+        # Vor „und“, „oder“, „sowie“ wird der Strich kein Komma, sondern verschwindet.
+        text = re.sub(r"[ \t]+" + re.escape(ch) + r"[ \t]+(?=(?:und|oder|sowie)\b)", " ", text)
         if ch == "—":
             text = re.sub(r"(?<=\d)\s*—\s*(?=\d)", "-", text)   # 2020—2024 -> 2020-2024
             # Zeilenumbrüche bleiben: Ein Strich am Zeilenende wird zum Komma,

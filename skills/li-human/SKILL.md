@@ -107,9 +107,9 @@ Text sei „nicht erkennbar“.
 
 ## Reihenfolge
 
-1. `humanize.py entwurf.txt -o sauber.txt --report`
+1. `python3 ~/.claude/skills/li-human/humanize.py entwurf.txt -o sauber.txt --report`
 2. Die markierten Satzmuster lesen und diese Zeilen selbst umschreiben.
-3. `detect.py entwurf.txt sauber.txt` zeigt vorher und nachher.
+3. `python3 ~/.claude/skills/li-human/detect.py entwurf.txt sauber.txt` zeigt vorher und nachher.
 4. Steht nicht BESTANDEN da, den genannten schwächsten Wert verbessern und noch
    mal prüfen. Zwei Runden sind normal. Fünf heißen: Der Entwurf ist nach
    Schema geschrieben, dann hilft ein neuer Entwurf, keine weitere Runde.

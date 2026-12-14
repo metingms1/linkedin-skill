@@ -15,13 +15,15 @@ In diesem Ordner liegen zwei Werkzeuge, und beide laufen wirklich. Benutze sie.
 Nicht nach Gefühl bewerten.
 
 ```bash
-python3 humanize.py entwurf.txt --report        # bereinigen, Änderungen zeigen
-python3 detect.py entwurf.txt                    # bewerten, fünf Prüfungen
-python3 detect.py vorher.txt nachher.txt         # Unterschied belegen
+python3 ~/.claude/skills/li-human/humanize.py entwurf.txt --report   # bereinigen, Änderungen zeigen
+python3 ~/.claude/skills/li-human/detect.py entwurf.txt              # bewerten, fünf Prüfungen
+python3 ~/.claude/skills/li-human/detect.py vorher.txt nachher.txt   # Unterschied belegen
 ```
 
-Die Skripte liegen im Ordner dieses Skills (meist `~/.claude/skills/li-human/`).
-Ruf sie mit vollem Pfad auf, wenn du in einem anderen Ordner arbeitest.
+Die Skripte liegen im Ordner dieses Skills, meist `~/.claude/skills/li-human/`.
+Ruf sie immer mit vollem Pfad auf. Liegt der Skill woanders (zum Beispiel als
+Plugin installiert), nimm den Ordner, in dem diese SKILL.md liegt. Den Text
+legst du vorher als Datei ab, zum Beispiel `entwurf.txt` im Arbeitsordner.
 
 Beide lesen `slop.json`. Das ist die deutsche Wortliste: über 80 typische
 KI-Floskeln mit Ersatz in Alltagsdeutsch, 17 Arten unsichtbarer Zeichen,

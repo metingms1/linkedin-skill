@@ -20,7 +20,8 @@ ihn postet.
 
 - Schreib auf Deutsch, außer in `~/.claude/linkedin/voice.md` steht eine
   andere Sprache.
-- Du oder Sie kommt aus der `voice.md`. Steht dort nichts, frag einmal nach.
+- Du oder Sie kommt aus der `voice.md`. Gibt es keine, nimm „du“ und sag das
+  in einem Satz unter dem Post.
 - Deutsche Anführungszeichen „so“, Zahlen im deutschen Format (1.140 Zeichen,
   4.200 €), keine langen Gedankenstriche.
 
@@ -28,9 +29,13 @@ ihn postet.
 
 1. Lies `~/.claude/linkedin/voice.md`, falls es die Datei gibt. Sie ist das
    Stimmprofil des Nutzers: wie er redet, was er nie sagen würde, für wen er
-   schreibt. Gibt es sie nicht, bitte um **drei eigene frühere Posts**, leite
-   die Stimme daraus ab und schreib die Datei. Überspring das nicht und erfinde
-   keine Stimme. Ein Post in der falschen Stimme ist schlechter als gar keiner.
+   schreibt. Gibt es sie nicht, halt den ersten Post nicht auf: Schreib ihn
+   schlicht und natürlich, in kurzen Sätzen, ohne Stil zu erfinden. Biete unter
+   dem fertigen Post in einem Satz an: „Schick mir drei Posts, die du selbst
+   geschrieben hast, dann lege ich deine voice.md an und jeder weitere Post
+   klingt nach dir.“ Die Vorlage dafür liegt in diesem Ordner
+   (`voice-vorlage.md`). Hat der Nutzer schon eigene Posts in den Chat gelegt,
+   leite die Stimme gleich daraus ab und schreib die Datei.
 2. Lies `hooks.json` in diesem Ordner. Alle 21 Formeln, mit Vorlagen,
    ausgefüllten Beispielen, wofür jede taugt und woran jede meistens scheitert.
 3. Ist die Idee dünn, etwa „Post über KI“, dann füll sie nicht mit Luft auf.
@@ -65,8 +70,12 @@ einem Satz, welchen du nehmen würdest und warum.
 
 **2. Schreib den ganzen Post** mit dem stärksten Hook.
 
-**3. Mach ihn menschlich.** Schick den Entwurf durch `/li-human`, bevor du ihn
-zeigst. Jeder Post aus diesem Skill geht so raus. Das ist kein optionaler
+**3. Mach ihn menschlich.** Schick den Entwurf durch den Humanizer, bevor du
+ihn zeigst: als Datei ablegen, dann
+`python3 ~/.claude/skills/li-human/humanize.py entwurf.txt --report` und
+`python3 ~/.claude/skills/li-human/detect.py entwurf.txt` ausführen (Ablauf in
+`~/.claude/skills/li-human/SKILL.md`; als Plugin installiert liegt `li-human`
+neben diesem Ordner). Markierte Sätze schreibst du selbst um. Jeder Post aus diesem Skill geht so raus. Das ist kein optionaler
 Zusatzschritt, sondern der Grund, warum sich der Entwurf überhaupt lohnt.
 
 **4. Gib den Block aus.** Fertig zum Kopieren, in einem Codeblock, genau so,
@@ -77,13 +86,14 @@ POST FERTIG
 Hook:      #17 Zeitanker
 Länge:     1.140 Zeichen
 Humanizer: 6 KI-Spuren entfernt, Mensch-Wert 84 BESTANDEN
-Posten am: Dienstag, 8:15 Uhr (aus deinem Plan, sonst ein Vorschlag: Di bis Do, 7:30 bis 9 Uhr)
+Posten am: Dienstag, 8:15 Uhr (aus ~/.claude/linkedin/plan.md von /li-plan, sonst ein Vorschlag: Di bis Do, 7:30 bis 9 Uhr)
 
 Antworte „ja“, dann trage ich ihn ins Log ein. Oder sag mir, was ich ändern soll.
 ```
 
 **5. Veröffentliche nie.** Dieser Skill liefert Text. Der Nutzer postet ihn
-selbst. Bei „ja“ hängst du den Post an `~/.claude/linkedin/log.md` an, mit
+selbst. Bei „ja“ hängst du den Post an `~/.claude/linkedin/log.md` an (Ordner
+vorher anlegen, falls er fehlt), mit
 Datum, verwendetem Hook und erster Zeile, damit `/li-audit` später einen
 Verlauf hat.
 

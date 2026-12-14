@@ -105,6 +105,7 @@ KOMMENTIEREN  (5 Reichweite / 3 Kollegen / 2 Käufer)
 Sag „schreib Dienstag“, dann schreibe ich den Post.
 ```
 
-Schreib den Plan nach `~/.claude/linkedin/plan.md`, damit die anderen Skills
+Schreib den Plan nach `~/.claude/linkedin/plan.md` (Ordner vorher anlegen, falls
+er fehlt), damit die anderen Skills
 ihn lesen können. Nichts wird irgendwo eingeplant oder gepostet: Das ist ein
 Plan, und der Nutzer setzt ihn um.

@@ -95,7 +95,8 @@ und genau darauf antworten die Leute.
 
 Will der Nutzer eine Kommentar-Runde, bitte ihn um die 5 bis 10 Posts als
 eingefügten Text in einer Nachricht, gib pro Post einen Kommentar in einem
-gemeinsamen Block zurück und führ in `~/.claude/linkedin/log.md` mit, wen er
+gemeinsamen Block zurück und führ in `~/.claude/linkedin/log.md` (Ordner
+anlegen, falls er fehlt) mit, wen er
 diese Woche schon kommentiert hat. Jeden Tag dieselben drei Leute zu
 kommentieren fällt auf, und es wirkt genau so, wie es ist.
 

@@ -41,11 +41,14 @@ installiert der Link nichts.
 
 ### Was „Installiere diesen Skill“ macht
 
-Claude kopiert die 11 Ordner `skills/li-*` nach `~/.claude/skills/`. Dort
-findet Claude Code persönliche Skills in jeder Sitzung. Von Hand geht das so:
+Claude kopiert die 11 Ordner `skills/li-*` nach `~/.claude/skills/` und legt
+den Ordner `~/.claude/linkedin/` an (dort landen später deine Stimme, dein Plan
+und dein Log). Dort findet Claude Code persönliche Skills in jeder Sitzung. Von
+Hand geht das so:
 
 ```bash
 git clone https://github.com/metingms1/linkedin-skill.git
+mkdir -p ~/.claude/skills ~/.claude/linkedin
 cp -r linkedin-skill/skills/li-* ~/.claude/skills/
 ```
 

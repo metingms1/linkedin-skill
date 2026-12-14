@@ -108,7 +108,12 @@ def pass_typographic(text, lex):
         n = text.count(ch)
         if not n:
             continue
-        hits.append({"name": f"{ch} {entry['name']}", "count": n, "to": entry["to"].strip() or "(space)"})
+        ziel = entry["to"].strip() or "(space)"
+        if ch == "—":
+            ziel = "Komma (zwischen Zahlen: -)"
+        elif ch == "–" and re.search(r"\s+–\s+(?!\d)", text):
+            ziel = "Komma (zwischen Zahlen: -)"
+        hits.append({"name": f"{ch} {entry['name']}", "count": n, "to": ziel})
         if ch == "—":
             text = re.sub(r"(?<=\d)\s*—\s*(?=\d)", "-", text)   # 2020—2024 -> 2020-2024
             # Zeilenumbrüche bleiben: Ein Strich am Zeilenende wird zum Komma,

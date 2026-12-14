@@ -1,98 +1,105 @@
 ---
 name: li-human
 description: >-
-  Strip the machine fingerprint out of any draft - em dashes, AI slop words,
-  invisible watermark characters - and score it against a five-check detection
-  panel before it goes out. Use whenever text needs to sound human, when the
-  user says humanize, "does this sound like AI", "remove the em dashes", "de-slop
-  this", "will this get flagged", or before any LinkedIn post, comment, reply
-  or DM is shown to the user.
+  Entfernt die KI-Spuren aus jedem deutschen Entwurf (lange Gedankenstriche,
+  KI-Floskeln, unsichtbare Zeichen) und bewertet ihn mit fünf Prüfungen, bevor
+  er rausgeht. Nutzen, wenn ein Text menschlich klingen soll, bei „klingt das
+  nach KI“, „mach das menschlicher“, „Gedankenstriche raus“, „wird das als KI
+  erkannt“, humanize, und vor jedem LinkedIn-Post, Kommentar, jeder Antwort
+  oder DM, bevor der Nutzer sie sieht.
 ---
 
 # li-human
 
-Two tools live in this folder and they both actually run. Use them. Do not
-eyeball this.
+In diesem Ordner liegen zwei Werkzeuge, und beide laufen wirklich. Benutze sie.
+Nicht nach Gefühl bewerten.
 
 ```bash
-python3 humanize.py draft.txt --report        # clean it, show what changed
-python3 detect.py draft.txt                    # score it, five checks
-python3 detect.py before.txt after.txt         # prove the delta
+python3 humanize.py entwurf.txt --report        # bereinigen, Änderungen zeigen
+python3 detect.py entwurf.txt                    # bewerten, fünf Prüfungen
+python3 detect.py vorher.txt nachher.txt         # Unterschied belegen
 ```
 
-Both read `slop.json`, which is the lexicon: 100+ stock words and phrases with
-plain-English replacements, 17 invisible character classes, 11 typographic
-substitutions, and 11 structural tells. It is meant to be edited. If the user
-has a word they always use that the lexicon strips, remove it from the file.
+Beide lesen `slop.json`. Das ist die deutsche Wortliste: über 80 typische
+KI-Floskeln mit Ersatz in Alltagsdeutsch, 17 Arten unsichtbarer Zeichen,
+10 typografische Ersetzungen und 15 KI-Satzmuster. Die Datei gehört dem Nutzer.
+Benutzt er ein Wort gern, das die Liste entfernt, wird es aus der Datei gelöscht.
 
-## What gets fixed automatically
+## Was automatisch behoben wird
 
-**1. Invisible characters.** Zero-width spaces and joiners, word joiners,
-soft hyphens, byte-order marks, Unicode tag characters, non-breaking and
-narrow spaces. A keyboard does not produce these. They survive copy-paste,
-they are invisible in every editor, and they are the single most mechanical
-thing in generated text. `humanize.py` deletes every one, including any
-remaining Unicode format character it does not have a name for.
+**1. Unsichtbare Zeichen.** Nullbreite-Leerzeichen und -Verbinder,
+Wortverbinder, weiche Trennstriche, BOMs, Unicode-Tag-Zeichen, geschützte und
+schmale Leerzeichen. Keine Tastatur tippt sie. Sie überleben Kopieren und
+Einfügen, sind in jedem Editor unsichtbar und die mechanischste Spur in
+generiertem Text. `humanize.py` löscht jedes davon, auch Formatzeichen ohne
+eigenen Eintrag.
 
-**2. Typography.** Em dash to comma, en dash to hyphen, curly quotes to
-straight, ellipsis to three dots, bullet character to hyphen. The em dash pass
-is the one that matters: it collapses ` — ` to `, ` and then cleans up the
-double punctuation that leaves behind.
+**2. Typografie.** Langer Gedankenstrich wird zum Komma, englische
+Anführungszeichen “so” werden zu deutschen „so“, Auslassungszeichen zu drei
+Punkten, Aufzählungspunkte zu Bindestrichen. Deutsche „ “ bleiben stehen: Jede
+deutsche Handy-Tastatur tippt sie, sie sind menschlich.
 
-**3. The slop lexicon.** delve, leverage, robust, seamless, crucial, tapestry,
-testament to, moreover, "in today's fast-paced world", "let that sink in" and
-the rest, each swapped for a plain word, with capitalisation preserved and
-URLs left untouched.
+**3. Die Wortliste.** „darüber hinaus“, „ganzheitlich“, „nahtlos“,
+„Gamechanger“, „in der heutigen schnelllebigen Welt“, „sein volles Potenzial
+entfalten“ und der Rest werden durch schlichte Wörter ersetzt. Adjektiv-Endungen
+werden mitgenommen (ganzheitliche → umfassende), Groß- und Kleinschreibung
+stimmt, Links bleiben unberührt.
 
-## What does NOT get fixed automatically
+## Was NICHT automatisch behoben wird
 
-Structural tells get **flagged, not rewritten**, because changing the shape of
-a sentence needs judgement:
+Satzmuster werden **markiert, nicht umgeschrieben**, weil einen Satz umbauen
+Urteilsvermögen braucht:
 
-- "It's not just X, it's Y" and "not only X but also Y"
-- Rule-of-three triads
-- Rhetorical one-word question lines: "The result?"
-- Rocket, fire, bulb, sparkle and dart emoji
-- Hashtag walls
-- Reflex engagement bait: "Thoughts?", "Agree?", "Who else?"
-- Uniform sentence length and uniform bullet length
+- „Nicht nur X, sondern auch Y“ und „Es geht nicht um X. Es geht um Y.“
+- Dreier-Aufzählungen
+- Inszenierte Fragen als eigene Zeile: „Das Ergebnis?“
+- Raketen-, Feuer-, Glühbirnen-, Glitzer- und Zielscheiben-Emoji
+- Hashtag-Wände
+- Reflex-Fragen zum Mitmachen: „Was denkt ihr?“, „Wer kennt's?“
+- „Es ist wichtig zu beachten“, „Tauchen wir ein“, „Fazit:“
+- Alle Sätze gleich lang
 
-That list is your job. Rewrite each flagged line by hand, keeping the meaning,
-then re-run `detect.py`. This is the part that moves the score from REVIEW to
-PASS, and it is the part a script cannot do.
+Diese Liste ist deine Aufgabe. Jede markierte Zeile von Hand umschreiben, die
+Aussage bleibt gleich, dann `detect.py` noch mal laufen lassen. Genau dieser
+Teil bringt den Wert von PRÜFEN auf BESTANDEN, und kein Skript kann ihn.
 
-## The five checks
+## Die fünf Prüfungen
 
-`detect.py` scores five signals 0-100, higher is more human:
+`detect.py` bewertet fünf Signale von 0 bis 100, höher ist menschlicher:
 
-| check | what it measures | machine looks like |
+| Prüfung | was sie misst | so sieht KI aus |
 | --- | --- | --- |
-| BURSTINESS | sentence-length variation | every sentence the same length |
-| SPECIFICITY | numbers, names, concrete markers per 100 words | abstract nouns, no figures |
-| SLOP DENSITY | lexicon hits per 100 words | stock vocabulary |
-| FINGERPRINT | invisible chars, em dashes, curly quotes per 1k chars | typographically perfect |
-| VOICE | contractions, person, structural tells | no contractions, staged reveals |
+| SATZRHYTHMUS | wie stark die Satzlängen schwanken | jeder Satz gleich lang |
+| KONKRETHEIT | Zahlen, Beträge, Marken pro 100 Wörter | abstrakte Begriffe, keine Zahlen |
+| FLOSKELN | Treffer aus der Wortliste pro 100 Wörter | Standard-Vokabular |
+| FINGERABDRUCK | unsichtbare Zeichen, Gedankenstriche, englische Anführungszeichen | typografisch perfekt |
+| STIMME | Alltagswörter, ich/du/wir, KI-Satzmuster | steif, keine Person, inszenierte Enthüllungen |
 
-The verdict weights the mean at 60% and the **weakest single check** at 40%,
-because a detector only needs one signal to fire. PASS needs an overall of 70+
-with no check below 55.
+Das Ergebnis gewichtet den Durchschnitt mit 60 % und den **schwächsten
+einzelnen Wert** mit 40 %, weil einem Detektor ein einziges Signal reicht.
+BESTANDEN braucht 70+ insgesamt und keinen Wert unter 55.
 
-## Say this honestly
+Ans Deutsche angepasst: Im Deutschen ist jedes Substantiv groß, deshalb zählen
+nur Marken (LinkedIn, ChatGPT), Abkürzungen (KI, CEO) und @-Namen als konkrete
+Namen. Statt englischer Kurzformen („it's“) zählen Alltagswörter wie „hab“,
+„mal“, „halt“, „ehrlich gesagt“.
 
-These are five local heuristics modelled on the signals public detectors key
-on. They run entirely on the user's machine and nothing is uploaded. They are
-**not** GPTZero, Originality, Copyleaks, Winston or Turnitin, they do not call
-those APIs, and they cannot promise those verdicts. Fixing what they measure
-does tend to move those numbers, because they are measuring the same
-underlying things. That is the claim. Do not make a bigger one on the user's
-behalf, and do not tell a user their text is undetectable.
+## Ehrlich bleiben
 
-## Order of operations
+Das sind fünf lokale Prüfregeln, gebaut nach den Signalen, auf die öffentliche
+Detektoren achten. Sie laufen komplett auf dem Rechner des Nutzers, nichts wird
+hochgeladen. Sie sind **nicht** GPTZero, Originality, Copyleaks oder Turnitin,
+rufen diese nicht auf und können deren Urteil nicht versprechen. Wer behebt,
+was sie messen, verbessert meist auch dort die Werte, weil dieselben Dinge
+gemessen werden. Mehr darf nicht behauptet werden. Sag einem Nutzer nie, sein
+Text sei „nicht erkennbar“.
 
-1. `humanize.py draft.txt -o clean.txt --report`
-2. Read the structural flags. Rewrite those lines yourself.
-3. `detect.py draft.txt clean.txt` to show the before and after.
-4. If the verdict is not PASS, fix the weakest check named in the output and
-   go again. Two rounds is normal. Five means the draft was written by
-   formula, and the fix is a different draft, not more passes.
-5. Show the user the cleaned text and the score. Never the score alone.
+## Reihenfolge
+
+1. `humanize.py entwurf.txt -o sauber.txt --report`
+2. Die markierten Satzmuster lesen und diese Zeilen selbst umschreiben.
+3. `detect.py entwurf.txt sauber.txt` zeigt vorher und nachher.
+4. Steht nicht BESTANDEN da, den genannten schwächsten Wert verbessern und noch
+   mal prüfen. Zwei Runden sind normal. Fünf heißen: Der Entwurf ist nach
+   Schema geschrieben, dann hilft ein neuer Entwurf, keine weitere Runde.
+5. Dem Nutzer den bereinigten Text UND den Wert zeigen. Nie nur den Wert.

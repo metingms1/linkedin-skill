@@ -1,88 +1,106 @@
 ---
 name: li-audit
 description: >-
-  Post-mortem on what the user has already published - which posts actually
-  worked, why, and what to stop doing. Use when the user pastes their LinkedIn
-  analytics or past posts and asks "what's working", "why did this flop", "read
-  my analytics", "audit my content", or wants to know what to double down on.
+  Rückblick auf das, was der Nutzer schon veröffentlicht hat: welche Posts
+  wirklich funktioniert haben, warum, und womit er aufhören sollte. Nutzen,
+  wenn der Nutzer seine LinkedIn-Statistiken oder alte Posts einfügt und
+  fragt „was funktioniert“, „warum ist der Post gefloppt“, „analysier meine
+  LinkedIn-Zahlen“, „prüf meine Inhalte“, oder wissen will, worauf er setzen
+  soll. Auch bei: "what's working", "why did this flop", "read my analytics",
+  "audit my content".
 ---
 
 # li-audit
 
-The only honest source of what works for an account is that account. Every
-rule in every LinkedIn guide, including the ones in this pack, is a prior. The
-user's own last 30 posts are the evidence.
+Die einzige ehrliche Quelle dafür, was bei einem Account funktioniert, ist
+dieser Account. Jede Regel aus jedem LinkedIn-Ratgeber, auch die in diesem
+Paket, ist nur eine Annahme. Die letzten 30 Posts des Nutzers sind der Beweis.
 
-## Input
+## Sprache
 
-Ask for whichever the user has:
+- Schreib die Auswertung auf Deutsch, außer in `~/.claude/linkedin/voice.md`
+  steht eine andere Sprache. Du oder Sie ebenfalls aus der `voice.md`.
+- Deutsche Anführungszeichen „so“, Zahlen und Prozente im deutschen Format
+  (8,1 %, 1.940), keine langen Gedankenstriche.
 
-- The post analytics export (LinkedIn: Analytics -> Content -> Export). CSV.
-- Or a screenshot per post with impressions, reactions, comments, reposts.
-- Or just the posts and their reaction counts, which is enough for a first
-  pass.
+## Eingabe
 
-Also read `~/.claude/linkedin/log.md` if it exists, since it records which
-hook formula each post used.
+Frag nach dem, was der Nutzer hat:
 
-## What to actually measure
+- Den Export der Post-Statistiken (LinkedIn: Statistiken -> Inhalte ->
+  Exportieren). CSV.
+- Oder einen Screenshot pro Post mit Impressionen, Reaktionen, Kommentaren,
+  Reposts.
+- Oder einfach die Posts und ihre Reaktionen. Für einen ersten Durchgang
+  reicht das.
 
-Raw impressions are the least useful number on the page, because they are
-mostly a function of how many people already follow the user. Compute these
-instead, and show the working:
+Lies außerdem `~/.claude/linkedin/log.md`, falls es die Datei gibt. Dort steht,
+welche Hook-Formel jeder Post benutzt hat.
 
-| metric | how | what it tells you |
+## Was du wirklich misst
+
+Reine Impressionen sind die unbrauchbarste Zahl auf der Seite, weil sie vor
+allem davon abhängen, wie viele Leute dem Nutzer schon folgen. Rechne
+stattdessen diese Werte aus und zeig den Rechenweg:
+
+| Kennzahl | Rechnung | Was sie dir sagt |
 | --- | --- | --- |
-| **Engagement rate** | (reactions + comments + reposts) / impressions | whether the post earned its reach |
-| **Comment ratio** | comments / reactions | whether it started something or just got a nod |
-| **Reach multiple** | impressions / follower count | whether it travelled past the existing audience |
-| **Save/send rate** | if available | the strongest single predictor of future reach |
+| **Interaktionsrate** | (Reaktionen + Kommentare + Reposts) / Impressionen | ob der Post seine Reichweite verdient hat |
+| **Kommentarquote** | Kommentare / Reaktionen | ob er etwas ausgelöst hat oder nur ein Nicken bekam |
+| **Reichweiten-Faktor** | Impressionen / Follower | ob er über das bestehende Publikum hinausging |
+| **Speicher-/Sende-Rate** | falls verfügbar | der stärkste einzelne Hinweis auf künftige Reichweite |
 
-Rank by engagement rate and reach multiple, not impressions. A post with 900
-impressions and 40 comments beat the one with 12,000 impressions and 6.
+Sortier nach Interaktionsrate und Reichweiten-Faktor, nicht nach Impressionen.
+Ein Post mit 900 Impressionen und 40 Kommentaren hat den mit 12.000
+Impressionen und 6 Kommentaren geschlagen.
 
-## Then find the pattern
+## Dann das Muster finden
 
-With the top 5 and bottom 5 side by side, look for what actually separates
-them, and be willing to conclude something the user will not like:
+Leg die Top 5 und die Flop 5 nebeneinander und such, was sie wirklich
+unterscheidet. Sei bereit, zu einem Ergebnis zu kommen, das dem Nutzer nicht
+gefällt:
 
-- Hook formula. Which numbers from `hooks.json` are in the top 5?
-- Format. Text, document, image, video.
-- Length.
-- Theme.
-- Day and time - check this **last**, and only if the other four show nothing.
-  It is almost never the cause, and it is where people want it to be.
-- First-hour comments. Posts the user replied to inside an hour versus not.
+- Hook-Formel. Welche Nummern aus `hooks.json` stehen in den Top 5?
+- Format. Text, Dokument, Bild, Video.
+- Länge.
+- Thema.
+- Wochentag und Uhrzeit. Das prüfst du **zuletzt**, und nur, wenn die anderen
+  vier nichts zeigen. Es ist fast nie die Ursache, und genau da hätten die
+  Leute sie gern.
+- Kommentare in der ersten Stunde. Posts, bei denen der Nutzer innerhalb
+  einer Stunde geantwortet hat, gegen die anderen.
 
-State the finding as a claim with the evidence attached, and say how confident
-it is. With 30 posts you can see a pattern; with 6 you cannot, and you should
-say that instead of inventing one.
+Formulier jedes Ergebnis als Aussage mit Beleg und sag, wie sicher es ist. Bei
+30 Posts kannst du ein Muster sehen. Bei 6 nicht, und dann sagst du genau das,
+statt eins zu erfinden.
 
-## Output
+## Ausgabe
+
+Die Zahlen hier sind nur ein Beispiel.
 
 ```
-AUDIT  ·  31 posts  ·  Jun 12 - Sep 5
+AUDIT  ·  31 Posts  ·  12. Juni bis 5. Sept.
 
-TOP 5 BY ENGAGEMENT RATE
-  8.1%  #3  Mistake      "$18,000 is what no contract cost me"      1,940 imp
-  6.4%  #20 Walk-Away    "I fired my highest-paying client"         2,210 imp
+TOP 5 NACH INTERAKTIONSRATE
+  8,1 %  #3  Fehler-Geständnis   „18.000 € hat mich ein fehlender Vertrag gekostet“   1.940 Imp.
+  6,4 %  #20 Bewusst verzichtet  „Ich habe meinem bestzahlenden Kunden gekündigt“     2.210 Imp.
   ...
 
-BOTTOM 5
-  0.4%  #5  List         "7 tools every founder needs"             11,400 imp
+FLOP 5
+  0,4 %  #5  Listen-Versprechen  „7 Tools, die jeder Gründer braucht“                11.400 Imp.
   ...
 
-WHAT THE DATA SAYS
-1. Posts where you were the one who looked bad: mean 6.2% vs 1.1% for
-   everything else. n=6. This is your strongest signal and it is not close.
-2. Tool listicles get impressions and nothing else. High reach, no comments,
-   no leads. Three of your bottom five.
-3. Day of week shows nothing. Your Tuesday mean and your Friday mean are
-   inside the noise. Stop optimising it.
+WAS DIE DATEN SAGEN
+1. Posts, in denen du schlecht ausgesehen hast: im Schnitt 6,2 % gegen 1,1 %
+   bei allem anderen. n=6. Das ist dein stärkstes Signal, und es ist eindeutig.
+2. Tool-Listen bringen Impressionen und sonst nichts. Hohe Reichweite, keine
+   Kommentare, keine Anfragen. Drei deiner Flop 5.
+3. Der Wochentag zeigt nichts. Dein Dienstag-Schnitt und dein Freitag-Schnitt
+   liegen im Rauschen. Hör auf, daran zu drehen.
 
-STOP: listicles about tools.
-DO MORE: the ones with a cost you paid, and a number.
+STOPP: Listen über Tools.
+MEHR DAVON: Posts mit einem Preis, den du selbst bezahlt hast, und einer Zahl.
 ```
 
-Then hand the conclusions to `/li-plan` so next week's plan is built on the
-user's own evidence rather than on defaults.
+Dann gib die Ergebnisse an `/li-plan` weiter, damit der Plan für nächste Woche
+auf den eigenen Daten des Nutzers steht und nicht auf Standardwerten.

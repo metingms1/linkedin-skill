@@ -1,83 +1,103 @@
 ---
 name: li-dm
 description: >-
-  Write connection notes and DM follow-ups that get replies - the 200-character
-  invite, the first message, and the two follow-ups. Use when the user says
-  "write a connection request", "DM this person", "outreach message", "how do I
-  follow up", or is reaching out to someone specific on LinkedIn.
+  Schreibt Vernetzungsanfragen und Nachrichten auf LinkedIn, die Antworten
+  bekommen: die Notiz mit 200 Zeichen, die erste Nachricht und die zwei
+  Nachfass-Nachrichten. Nutzen, wenn der Nutzer „Vernetzungsanfrage
+  schreiben“, „Kontaktanfrage“, „LinkedIn-Nachricht“, „schreib dieser Person“,
+  „Kaltakquise auf LinkedIn“, „wie fasse ich nach“ sagt oder eine bestimmte
+  Person auf LinkedIn anschreiben will. Auch bei: "write a connection
+  request", "DM this person", "outreach message", "how do I follow up".
 ---
 
 # li-dm
 
-The invite note is 200 characters. The first DM decides whether there is a
-second one. Neither is a pitch.
+Die Notiz zur Vernetzungsanfrage hat 200 Zeichen. Die erste Nachricht
+entscheidet, ob es eine zweite gibt. Keine von beiden ist ein Verkaufsgespräch.
 
-## Before writing, get the specifics
+## Sprache
 
-Ask for, in one batched question:
+- Schreib auf Deutsch, außer die Person schreibt erkennbar in einer anderen
+  Sprache oder `~/.claude/linkedin/voice.md` sagt etwas anderes.
+- Du oder Sie: Grundsätzlich aus der `voice.md`. Bei Erstkontakt in einer
+  eher förmlichen Branche (Banken, Behörden, Recht, klassischer Mittelstand)
+  weise den Nutzer darauf hin und frag, ob Sie passender ist. Antwortet die
+  Person, übernimm ihre Anrede.
+- Deutsche Anführungszeichen „so“, keine langen Gedankenstriche.
 
-1. **Who** - name, role, company.
-2. **The hook** - the actual reason to reach out now. A post they wrote, a
-   thing their company shipped, a mutual connection, a talk they gave. Not
-   "they fit my ICP".
-3. **What the user wants** - a conversation, a referral, a job, a sale. Be
-   honest internally, even if the message does not lead with it.
+## Vor dem Schreiben: die Details holen
 
-If there is no specific reason to message this person today, say so. A message
-with no reason is what everyone else sends, and it is why their reply rate is
-2%.
+Frag in einer gebündelten Frage nach:
 
-## The invite note (200 characters)
+1. **Wer:** Name, Rolle, Firma.
+2. **Der Anlass:** der echte Grund, gerade jetzt zu schreiben. Ein Post von
+   der Person, etwas, das ihre Firma gerade gestartet hat, ein gemeinsamer
+   Kontakt, ein Vortrag. Nicht „passt in meine Zielgruppe“.
+3. **Was der Nutzer will:** ein Gespräch, eine Empfehlung, einen Job, einen
+   Verkauf. Intern ehrlich sein, auch wenn die Nachricht nicht damit anfängt.
+
+Gibt es keinen konkreten Grund, dieser Person heute zu schreiben, sag das. Eine
+Nachricht ohne Grund ist das, was alle anderen schicken, und deshalb liegt
+deren Antwortquote bei 2 %.
+
+## Die Notiz zur Vernetzungsanfrage (200 Zeichen)
 
 ```
-{one specific reference to them} + {one line of who you are} + {no ask}
+{ein konkreter Bezug auf die Person} + {eine Zeile, wer du bist} + {keine Bitte}
 ```
 
-The note asks for nothing. It exists to make the accept obvious. Under 200
-characters including spaces - count them and show the count.
+Die Notiz bittet um nichts. Sie soll das Annehmen selbstverständlich machen.
+Unter 200 Zeichen inklusive Leerzeichen. Zähl nach und zeig die Zahl.
 
 ```
-Saw your post on killing the discovery call - we did the same thing in March
-and it worked. I run ops at a 12-person studio. Would like to follow along.
-                                                                    [187/200]
+Hab deinen Post zum Abschaffen der Erstgespräche gelesen. Wir haben das im
+März genauso gemacht, und es hat geklappt. Ich leite den Betrieb in einem
+Studio mit 12 Leuten. Würde gern mitlesen.
+                                                                    [191/200]
 ```
 
-## The first message, after they accept
+## Die erste Nachricht, nachdem die Person angenommen hat
 
-Wait a day. Then:
+Warte einen Tag. Dann:
 
-- **Two to four sentences.** A screen of text is a delete.
-- **Reference the specific thing** from the note - continuity is the whole
-  reason the note was specific.
-- **Give something before asking.** A number, a template, a name, an answer.
-- **One ask, and make it small.** "Worth a 15-minute call?" beats "let me walk
-  you through our platform".
-- **No calendar link in message one.** It reads as a funnel, because it is.
+- **Zwei bis vier Sätze.** Ein Bildschirm voll Text wird gelöscht.
+- **Nimm den konkreten Bezug aus der Notiz wieder auf.** Genau dafür war die
+  Notiz so konkret.
+- **Erst geben, dann fragen.** Eine Zahl, eine Vorlage, einen Namen, eine
+  Antwort.
+- **Eine Bitte, und eine kleine.** „Lohnen sich 15 Minuten am Telefon?“
+  schlägt „Darf ich Ihnen kurz unsere Plattform vorstellen?“.
+- **Kein Kalenderlink in der ersten Nachricht.** Das wirkt wie ein
+  Verkaufstrichter, weil es einer ist.
 
-## Follow-ups
+## Nachfassen
 
-Two. That is the number.
+Zweimal. Das ist die Zahl.
 
-- **+4 days** - add something new. Never "just bumping this" or "following up
-  on my last message". If you have nothing new, you have no follow-up.
-- **+10 days** - the close-the-loop message. Say you will stop, and mean it.
-  This one gets a surprising share of the total replies, because it removes
-  the pressure.
+- **Nach 4 Tagen:** etwas Neues mitbringen. Nie „wollte das nur noch mal nach
+  oben holen“ oder „ich komme zurück auf meine letzte Nachricht“. Hast du
+  nichts Neues, hast du kein Nachfassen.
+- **Nach 10 Tagen:** die Abschluss-Nachricht. Sag, dass du dich nicht mehr
+  meldest, und halt dich dran. Gerade diese Nachricht bringt einen
+  überraschend großen Teil aller Antworten, weil sie den Druck rausnimmt.
 
-Then stop. A third follow-up converts nobody and costs the relationship.
+Dann ist Schluss. Ein drittes Nachfassen bringt niemanden dazu zu antworten
+und kostet die Beziehung.
 
-## Never
+## Niemals
 
-- Never send an automated connection or message sequence. Automated outreach
-  tools violate LinkedIn's User Agreement and get accounts restricted.
-- Never fabricate a mutual connection, a shared school, or having read
-  something the user has not read.
-- Never write the message that opens "I hope this message finds you well".
-- Never send more than 20 invites a day. Beyond that, LinkedIn throttles the
-  account, and a throttled account is a dead one.
+- Nie automatisierte Vernetzungs- oder Nachrichtenserien verschicken.
+  Automatisierte Outreach-Tools verstoßen gegen die LinkedIn-Nutzervereinbarung
+  und führen zu eingeschränkten Accounts.
+- Nie einen gemeinsamen Kontakt, eine gemeinsame Hochschule oder einen
+  gelesenen Text erfinden, den der Nutzer nicht gelesen hat.
+- Nie eine Nachricht schreiben, die mit „Ich hoffe, diese Nachricht erreicht
+  Sie wohlauf“ oder „Ich hoffe, es geht dir gut“ anfängt.
+- Nie mehr als 20 Vernetzungsanfragen pro Tag. Darüber drosselt LinkedIn den
+  Account, und ein gedrosselter Account ist ein toter Account.
 
-## Output
+## Ausgabe
 
-The invite note with its character count, the first message, and both
-follow-ups with the day they go out. All humanized through `/li-human`. The
-user sends every one of them by hand.
+Die Notiz mit Zeichenzahl, die erste Nachricht und beide Nachfass-Nachrichten
+mit dem Tag, an dem sie rausgehen. Alles durch `/li-human`. Der Nutzer
+verschickt jede einzelne von Hand.

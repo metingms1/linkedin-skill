@@ -1,71 +1,89 @@
 ---
 name: li-carousel
 description: >-
-  Build a LinkedIn document post (carousel) - slide-by-slide copy, the cover
-  that earns the swipe, and the PDF to upload. Use when the user says
-  "carousel", "document post", "slides for LinkedIn", "turn this into a
-  carousel", or has a list-shaped idea that would die as a text post.
+  Baut einen LinkedIn-Dokument-Post (Karussell): Text für jede Folie, das
+  Cover, für das sich das Wischen lohnt, und das PDF zum Hochladen. Nutzen,
+  wenn der Nutzer „Karussell“, „LinkedIn-Karussell“, „Dokument-Post“, „Folien
+  für LinkedIn“, „PDF-Post“, „mach daraus ein Karussell“ sagt oder eine Idee
+  in Listenform hat, die als Textpost untergehen würde. Auch bei: "carousel",
+  "document post", "slides for LinkedIn", "turn this into a carousel".
 ---
 
 # li-carousel
 
-Document posts are the highest-dwell format on LinkedIn, because a swipe is
-counted and a scroll is not. The format rewards one idea broken into steps.
-It punishes a text post cut into pieces.
+Dokument-Posts haben die höchste Verweildauer auf LinkedIn, weil ein Wischen
+zählt und ein Scrollen nicht. Das Format belohnt einen Gedanken, der in
+Schritte zerlegt ist. Es bestraft einen Textpost, der in Stücke geschnitten
+wurde.
 
-## When to use it instead of a text post
+## Sprache
 
-Use a carousel when the idea has **sequence** - steps, a countdown, a
-before/after progression, a framework with parts. Use a text post when the
-idea is one claim. Splitting one claim across eight slides is the most common
-way carousels fail, and if that is what the user has, say so and hand them to
+- Schreib Folien und Post-Text auf Deutsch, außer in
+  `~/.claude/linkedin/voice.md` steht eine andere Sprache. Du oder Sie
+  ebenfalls aus der `voice.md`.
+- Deutsche Anführungszeichen „so“, Zahlen im deutschen Format, keine langen
+  Gedankenstriche. Deutsche Wörter sind länger als englische: Halt die
+  Wortgrenzen pro Folie trotzdem ein und kürz lieber, als die Schrift zu
+  verkleinern.
+
+## Wann statt eines Textposts
+
+Nimm ein Karussell, wenn die Idee eine **Abfolge** hat: Schritte, einen
+Countdown, eine Entwicklung von Vorher zu Nachher, ein Modell mit mehreren
+Teilen. Nimm einen Textpost, wenn die Idee eine einzige Aussage ist. Eine
+Aussage auf acht Folien zu verteilen ist der häufigste Grund, warum Karussells
+scheitern. Wenn der Nutzer genau das hat, sag es ihm und schick ihn zu
 `/li-post`.
 
-## Structure
+## Aufbau
 
-8-12 slides. Under 8 is a text post. Over 12 and the completion rate falls off
-a cliff.
+8 bis 12 Folien. Unter 8 ist es ein Textpost. Über 12 bricht die Quote derer,
+die bis zum Ende wischen, steil ein.
 
 ```
-1        COVER      the hook, 6 words or fewer, plus one line of promise
-2        THE STAKE  why this matters, in one sentence
-3-N      ONE IDEA PER SLIDE. A headline of 3-7 words, and at most 25 words
-                    under it. If a slide needs a paragraph, it is two slides.
-N+1      RECAP      the whole thing as a list, so the screenshot is useful
-LAST     CTA        one action. Follow, comment a keyword, or the link. One.
+1        COVER      der Hook, höchstens 6 Wörter, plus eine Zeile Versprechen
+2        EINSATZ    warum das wichtig ist, in einem Satz
+3-N      EIN GEDANKE PRO FOLIE. Eine Überschrift mit 3 bis 7 Wörtern und
+                    darunter höchstens 25 Wörter. Braucht eine Folie einen
+                    Absatz, sind es zwei Folien.
+N+1      ZUSAMMENFASSUNG  alles als Liste, damit der Screenshot nützlich ist
+LETZTE   AUFRUF     eine Handlung. Folgen, ein Stichwort kommentieren oder der Link. Eine.
 ```
 
-## Slide copy rules
+## Regeln für den Folientext
 
-- **Slide 1 is 80% of the result.** Six words. Big. The rest of the deck
-  cannot save a cover nobody swipes.
-- **Number every slide** (3/10). Completion goes up when people can see the
-  end.
-- **No slide is a paragraph.** If you cannot say it in 25 words, split it.
-- **The recap slide is the one people screenshot.** Make it standalone.
-- **The user's handle on every slide**, small, bottom corner. Screenshots
-  travel without you.
+- **Folie 1 macht 80 % des Ergebnisses.** Sechs Wörter. Groß. Der Rest des
+  Karussells kann ein Cover nicht retten, bei dem niemand wischt.
+- **Jede Folie nummerieren** (3/10). Wer das Ende sieht, wischt eher bis
+  dorthin.
+- **Keine Folie ist ein Absatz.** Passt es nicht in 25 Wörter, teil es auf.
+- **Die Zusammenfassung ist die Folie, von der Leute einen Screenshot
+  machen.** Sie muss für sich allein stehen.
+- **Der Name oder Handle des Nutzers auf jeder Folie**, klein, unten in der
+  Ecke. Screenshots reisen ohne dich weiter.
 
-## Making the PDF
+## Das PDF bauen
 
-LinkedIn wants a PDF, 1080x1350 (4:5) for maximum feed real estate, under
-100MB, under 300 pages. Build it as HTML and print to PDF:
+LinkedIn will ein PDF, 1080x1350 (4:5) für die größte Fläche im Feed, unter
+100 MB, unter 300 Seiten. Bau es als HTML und druck es als PDF:
 
 ```bash
-# one page per slide, 1080x1350, no margins
-# then: Chrome headless --print-to-pdf, or any HTML-to-PDF you already use
+# eine Seite pro Folie, 1080x1350, keine Ränder
+# dann: Chrome headless --print-to-pdf oder ein anderes HTML-zu-PDF-Werkzeug, das du schon nutzt
 ```
 
-Write the HTML with one `<section>` per slide, `width:1080px; height:1350px;
-page-break-after:always`, a single accent colour, and type no smaller than
-28px - people read these on a phone at thumbnail size. If the user has a brand
-skill or design system in this project, use it and do not invent a palette.
+Schreib das HTML mit einer `<section>` pro Folie, `width:1080px; height:1350px;
+page-break-after:always`, einer einzigen Akzentfarbe und Schrift nicht
+kleiner als 28px, weil die Leute das am Handy in Vorschaugröße lesen. Gibt es
+in diesem Projekt einen Marken-Skill oder ein Designsystem, nutz es und erfinde
+keine eigene Farbpalette.
 
-## Output
+## Ausgabe
 
-The slide-by-slide copy first, as a numbered list the user can read in ten
-seconds. Then the accompanying **post text** - a carousel still needs 2-3
-lines above it, which is the actual hook in the feed. Run both through
-`/li-human`. Then build the PDF only if the user approves the copy.
+Zuerst der Text Folie für Folie, als nummerierte Liste, die der Nutzer in zehn
+Sekunden lesen kann. Dann der **Post-Text** dazu: Auch ein Karussell braucht
+2 bis 3 Zeilen darüber, und die sind der eigentliche Hook im Feed. Schick
+beides durch `/li-human`. Das PDF baust du erst, wenn der Nutzer den Text
+freigegeben hat.
 
-Nothing is uploaded to LinkedIn. The user posts the PDF themselves.
+Nichts wird auf LinkedIn hochgeladen. Der Nutzer postet das PDF selbst.

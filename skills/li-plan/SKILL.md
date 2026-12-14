@@ -1,94 +1,110 @@
 ---
 name: li-plan
 description: >-
-  Build the week on LinkedIn - what to post, when to post it, and who to engage
-  with. Use when the user says "plan my week", "what should I post", "content
-  calendar", "I have nothing to post about", or wants a posting schedule and an
-  engagement list.
+  Plant die LinkedIn-Woche: was gepostet wird, wann, und mit wem der Nutzer
+  interagieren sollte. Nutzen, wenn der Nutzer „plan meine Woche“,
+  „Redaktionsplan“, „Content-Plan für LinkedIn“, „was soll ich posten“, „mir
+  fällt nichts zum Posten ein“ sagt oder einen Posting-Plan und eine Liste
+  zum Kommentieren will. Auch bei: "plan my week", "what should I post",
+  "content calendar".
 ---
 
 # li-plan
 
-The control room. Everything else in this pack executes; this decides what
-gets executed. Run it once a week, on the same day.
+Die Schaltzentrale. Alles andere im Paket führt aus, dieser Skill entscheidet,
+was ausgeführt wird. Lass ihn einmal pro Woche laufen, immer am selben Tag.
 
-## Input
+## Sprache
 
-If `~/.claude/linkedin/voice.md` and `log.md` exist, read them - the plan
-should not repeat a theme from the last fortnight. If they do not exist, ask
-for four things and write them down:
+- Schreib den Plan auf Deutsch, außer in `~/.claude/linkedin/voice.md` steht
+  eine andere Sprache. Du oder Sie ebenfalls aus der `voice.md`.
+- Deutsche Anführungszeichen „so“, Uhrzeiten im 24-Stunden-Format (8:15 Uhr),
+  keine langen Gedankenstriche.
 
-1. What the user sells, and to whom.
-2. The three or four themes they want to be known for.
-3. What actually happened this week - a client call, a number, a mistake, a
-   thing they built, an argument they had. This is where posts come from.
-4. Ten to twenty people or companies worth being visible to.
+## Eingabe
 
-## What to post
+Gibt es `~/.claude/linkedin/voice.md` und `log.md`, lies beide: Der Plan soll
+kein Thema aus den letzten zwei Wochen wiederholen. Gibt es sie nicht, frag
+nach vier Dingen und schreib sie auf:
 
-Four posts a week beats seven. Consistency is a floor, not a target, and the
-fifth post of a week is almost always the weak one that drags the average.
+1. Was der Nutzer verkauft, und an wen.
+2. Die drei oder vier Themen, für die er bekannt sein will.
+3. Was diese Woche wirklich passiert ist: ein Kundengespräch, eine Zahl, ein
+   Fehler, etwas Gebautes, eine Diskussion. Daraus entstehen Posts.
+4. Zehn bis zwanzig Personen oder Firmen, bei denen er sichtbar sein will.
 
-Mix across the week, never two of the same type back to back:
+## Was gepostet wird
 
-| type | share | job |
+Vier Posts pro Woche schlagen sieben. Regelmäßigkeit ist eine Untergrenze,
+kein Ziel, und der fünfte Post einer Woche ist fast immer der schwache, der
+den Schnitt runterzieht.
+
+Über die Woche mischen, nie zweimal denselben Typ hintereinander:
+
+| Typ | Anteil | Aufgabe |
 | --- | --- | --- |
-| **Proof** | 1 per week | something that happened, with a number |
-| **Opinion** | 1 per week | a position that could lose you followers |
-| **Teach** | 1 per week | one thing the reader can do today |
-| **Story** | 1 per fortnight | a scene with dialogue and a cost |
-| **Offer** | 1 per fortnight | what you sell, said plainly, no apology |
+| **Beleg** | 1 pro Woche | etwas, das passiert ist, mit einer Zahl |
+| **Meinung** | 1 pro Woche | eine Position, die dich Follower kosten könnte |
+| **Wissen** | 1 pro Woche | eine Sache, die der Leser heute umsetzen kann |
+| **Geschichte** | 1 alle zwei Wochen | eine Szene mit Dialog und einem Preis |
+| **Angebot** | 1 alle zwei Wochen | was du verkaufst, klar gesagt, ohne Entschuldigung |
 
-For each slot give: the theme, the specific angle drawn from what actually
-happened this week, and the hook formula number from `li-post/hooks.json` that
-fits it. Not a topic - an angle. "AI" is not a plan. "The proposal we lost
-because our AI draft had an em dash in it" is a post.
+Für jeden Platz: das Thema, der konkrete Blickwinkel aus dem, was diese Woche
+wirklich passiert ist, und die Nummer der passenden Hook-Formel aus
+`li-post/hooks.json`. Kein Thema, sondern ein Blickwinkel. „KI“ ist kein Plan.
+„Das Angebot, das wir verloren haben, weil im KI-Entwurf ein langer
+Gedankenstrich stand“ ist ein Post.
 
-## When to post
+## Wann gepostet wird
 
-Post when the user's audience is at a desk. For a B2B audience in one
-timezone, Tuesday to Thursday, 7:30-9:30am local, is the working default, with
-Monday afternoon and Friday morning as the second tier. Weekends are for
-personal-story posts or nothing.
+Poste, wenn die Zielgruppe am Schreibtisch sitzt. Für eine B2B-Zielgruppe in
+einer Zeitzone ist Dienstag bis Donnerstag, 7:30 bis 9:30 Uhr Ortszeit, der
+Standard. Montagnachmittag und Freitagvormittag sind die zweite Wahl. Am
+Wochenende persönliche Geschichten oder gar nichts.
 
-But state this plainly: **the day and hour matter far less than whether the
-first line is good.** If the user is optimising posting times before their
-hooks work, they are polishing the wrong thing, and you should say so.
+Aber sag es deutlich: **Tag und Uhrzeit sind weit weniger wichtig als eine
+gute erste Zeile.** Wenn der Nutzer an Uhrzeiten feilt, bevor seine Hooks
+funktionieren, poliert er das Falsche, und das sagst du ihm.
 
-Anchor the times to their audience's timezone, not the user's, if those
-differ.
+Richte die Uhrzeiten nach der Zeitzone der Zielgruppe, nicht nach der des
+Nutzers, falls die sich unterscheiden.
 
-## Who to engage with
+## Mit wem interagieren
 
-Build a list of 10, split three ways:
+Stell eine Liste mit 10 Leuten zusammen, in drei Gruppen:
 
-- **5 reach** - people with an audience the user wants, whose posts they can
-  genuinely add to. Comment before they have 20 comments or nobody sees it.
-- **3 peers** - same level, same field. This is the group that reciprocates.
-- **2 buyers** - people who could actually buy. Comment on their posts for
-  weeks before any DM, and never pitch in a comment.
+- **5 Reichweite:** Leute mit einem Publikum, das der Nutzer erreichen will,
+  und deren Posts er wirklich etwas hinzufügen kann. Kommentieren, bevor dort
+  20 Kommentare stehen, sonst sieht es keiner.
+- **3 Kollegen:** gleiche Ebene, gleiche Branche. Diese Gruppe gibt zurück.
+- **2 Käufer:** Leute, die wirklich kaufen könnten. Wochenlang ihre Posts
+  kommentieren, bevor irgendeine Nachricht kommt, und nie in einem Kommentar
+  verkaufen.
 
-20 minutes a day, before posting, not after. Comments on other people's posts
-are what makes the user's own post land.
+20 Minuten am Tag, vor dem Posten, nicht danach. Kommentare unter fremden
+Posts sorgen dafür, dass der eigene Post ankommt.
 
-## Output
+## Ausgabe
+
+Die Themen im Beispiel sind nur zur Veranschaulichung.
 
 ```
-WEEK OF SEP 8
+WOCHE AB 8. SEPTEMBER
 
-MON  engage only  (20 min, list below)
-TUE  8:15am  PROOF    #17 Time Anchor   - the 5hr -> 20min proposal rebuild
-WED  engage only
-THU  8:00am  OPINION  #1  Contrarian    - why we killed the discovery call
-FRI  8:30am  TEACH    #21 Direct Value  - the 4-line reopen email, given away
-SAT  -
-SUN  4:00pm  STORY    #9  Cold Open     - the "going with someone cheaper" email
+MO  nur kommentieren  (20 Min., Liste unten)
+DI  8:15 Uhr  BELEG       #17 Zeitanker          Angebote in 20 Minuten statt 5 Stunden
+MI  nur kommentieren
+DO  8:00 Uhr  MEINUNG     #1  Gegenthese         warum wir kostenlose Erstgespräche abgeschafft haben
+FR  8:30 Uhr  WISSEN      #21 Direkter Nutzen    die 4-Zeilen-Mail, die eingeschlafene Deals zurückholt
+SA  -
+SO  16:00 Uhr GESCHICHTE  #9  Story-Kaltstart    die Mail „Wir haben uns für einen günstigeren Anbieter entschieden“
 
-ENGAGE  (5 reach / 3 peers / 2 buyers)
+KOMMENTIEREN  (5 Reichweite / 3 Kollegen / 2 Käufer)
   ...
 
-Say "write Tuesday" and I will draft it.
+Sag „schreib Dienstag“, dann schreibe ich den Post.
 ```
 
-Write the plan to `~/.claude/linkedin/plan.md` so the other skills can read it.
-Nothing is scheduled or posted anywhere - this is a plan, and the user runs it.
+Schreib den Plan nach `~/.claude/linkedin/plan.md`, damit die anderen Skills
+ihn lesen können. Nichts wird irgendwo eingeplant oder gepostet: Das ist ein
+Plan, und der Nutzer setzt ihn um.

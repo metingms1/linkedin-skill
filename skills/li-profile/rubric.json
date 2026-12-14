@@ -1,67 +1,67 @@
 {
   "version": "1.0",
   "total": 100,
-  "note": "Twelve items. Score each honestly - a generous score helps nobody. Most first-pass profiles land in the 30s and 40s.",
+  "note": "Zwölf Kriterien. Bewerte jedes ehrlich, eine gnädige Bewertung hilft niemandem. Die meisten Profile landen beim ersten Durchgang zwischen 30 und 49.",
   "items": [
     {
       "id": "headline",
       "points": 12,
-      "full_marks": "States who you help and what changes for them, carries one piece of proof, and is not the job title. Uses the 220 characters, not 60."
+      "full_marks": "Sagt, wem du hilfst und was sich für diese Leute ändert, enthält einen Beleg und ist nicht bloß die Jobbezeichnung. Nutzt die 220 Zeichen, nicht nur 60."
     },
     {
       "id": "about_open",
       "points": 10,
-      "full_marks": "First two lines - everything visible before 'see more' - name the reader's problem. No 'passionate about', no third-person bio, no opening with your own name."
+      "full_marks": "Die ersten zwei Zeilen im Info-Bereich, also alles vor „mehr anzeigen“, benennen das Problem des Lesers. Kein „mit Leidenschaft“, keine Bio in der dritten Person, kein Einstieg mit dem eigenen Namen."
     },
     {
       "id": "about_body",
       "points": 10,
-      "full_marks": "Written to one person in second person: their problem, what you do, one number as proof, what to do next. Under 1,400 characters."
+      "full_marks": "Direkt an eine Person gerichtet (Du oder Sie, passend zur Zielgruppe): ihr Problem, was du tust, eine Zahl als Beleg, der nächste Schritt. Unter 1.400 Zeichen."
     },
     {
       "id": "featured",
       "points": 8,
-      "full_marks": "Three items: best-performing post, a proof asset, and the way to contact you. Nothing empty, nothing stale."
+      "full_marks": "Drei Einträge im Bereich „Im Fokus“: der Post mit der besten Resonanz, ein Beleg und der Weg, dich zu kontaktieren. Nichts leer, nichts veraltet."
     },
     {
       "id": "banner",
       "points": 6,
-      "full_marks": "One line of positioning and one way to reach you. Not the default gradient, not a stock skyline."
+      "full_marks": "Eine Zeile Positionierung und ein Weg, dich zu erreichen. Nicht der Standard-Farbverlauf, keine Stock-Skyline."
     },
     {
       "id": "photo",
       "points": 6,
-      "full_marks": "Face fills roughly 60% of the frame, eyes visible, shot in the last two years, background not distracting."
+      "full_marks": "Das Gesicht füllt etwa 60 % des Bildes, Augen sichtbar, aufgenommen in den letzten zwei Jahren, ruhiger Hintergrund."
     },
     {
       "id": "current_role",
       "points": 10,
-      "full_marks": "One line of scope, then two to three outcome bullets with numbers. Duties are not outcomes."
+      "full_marks": "Eine Zeile zum Verantwortungsbereich, dann zwei bis drei Ergebnisse mit Zahlen als Stichpunkte. Aufgaben sind keine Ergebnisse."
     },
     {
       "id": "experience_depth",
       "points": 8,
-      "full_marks": "Last two roles detailed, everything older than ten years compressed to a single line each."
+      "full_marks": "Die letzten zwei Stationen ausführlich, alles, was älter als zehn Jahre ist, auf je eine Zeile gekürzt."
     },
     {
       "id": "skills",
       "points": 6,
-      "full_marks": "Top three skills are the three you want to be hired for and are endorsed. The other 47 are noise."
+      "full_marks": "Die drei obersten Kenntnisse sind genau die drei, für die du gebucht oder eingestellt werden willst, und sie sind bestätigt. Die restlichen 47 sind Rauschen."
     },
     {
       "id": "recommendations",
       "points": 8,
-      "full_marks": "At least three received in the last two years, each naming a specific outcome rather than character."
+      "full_marks": "Mindestens drei erhaltene Empfehlungen aus den letzten zwei Jahren, jede nennt ein konkretes Ergebnis statt Charaktereigenschaften."
     },
     {
       "id": "activity",
       "points": 10,
-      "full_marks": "Posted or commented in the last seven days. An empty activity feed reads as an abandoned profile."
+      "full_marks": "In den letzten sieben Tagen gepostet oder kommentiert. Ein leerer Aktivitäten-Bereich lässt das Profil verlassen wirken."
     },
     {
       "id": "contact",
       "points": 6,
-      "full_marks": "Custom URL, a working email or booking link in contact info, and the same handle as your other platforms."
+      "full_marks": "Eigene Profil-URL, eine funktionierende E-Mail-Adresse oder ein Buchungslink in den Kontaktinfos und derselbe Name wie auf deinen anderen Plattformen."
     }
   ]
 }

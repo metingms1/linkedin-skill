@@ -1,52 +1,54 @@
 # voice.md
 
-Copy this to `~/.claude/linkedin/voice.md` and fill it in. Every skill in the
-pack reads it. Ten minutes here is the difference between drafts you post and
-drafts you rewrite.
+Kopier diese Datei nach `~/.claude/linkedin/voice.md` und füll sie aus. Jeder
+Skill im Paket liest sie. Zehn Minuten hier entscheiden, ob du die Entwürfe
+postest oder umschreibst.
 
-If you would rather not fill it in by hand, paste three of your own posts into
-Claude and say "write my voice.md from these". That works better than guessing
-at the answers.
+Keine Lust, alles von Hand auszufüllen? Gib Claude drei eigene Posts und sag
+„schreib meine voice.md aus diesen Posts“. Das klappt besser, als die Fragen
+aus dem Bauch heraus zu beantworten.
 
 ---
 
-## Who I am
+## Wer ich bin
 
 - **Name:**
-- **What I do, in one sentence:**
-- **Who I am writing for:** (be specific: "agency owners doing $1-5M", not "professionals")
-- **What I sell:**
+- **Was ich mache, in einem Satz:**
+- **Für wen ich schreibe:** (konkret: „Geschäftsführer von Handwerksbetrieben mit 10 bis 50 Leuten“, nicht „Fachkräfte“)
+- **Was ich verkaufe:**
 
-## What I sound like
+## Wie ich klinge
 
-- **Three of my own posts that sound most like me:** (paste them, or link them)
-- **Words I actually use:**
-- **Words I would never use:**
-- **Sentence length:** (short and punchy / mixed / long and considered)
-- **Do I swear:** (yes / mild / no)
-- **Emoji:** (never / one, rarely / freely)
-- **Contractions:** (yes - almost always yes)
+- **Sprache meiner Posts:** (Deutsch / Englisch / beides)
+- **Anrede:** (Du / Sie)
+- **Drei eigene Posts, die am meisten nach mir klingen:** (einfügen oder verlinken)
+- **Wörter, die ich wirklich benutze:**
+- **Wörter, die ich nie benutzen würde:**
+- **Satzlänge:** (kurz und knackig / gemischt / lang und überlegt)
+- **Fluche ich:** (ja / ein bisschen / nein)
+- **Emojis:** (nie / selten eins / gern)
+- **Ton:** (locker und umgangssprachlich / sachlich / irgendwo dazwischen)
 
-## My positions
+## Meine Positionen
 
-Three to five things I believe that some of my audience does not. These are
-where the good posts come from.
+Drei bis fünf Dinge, die ich glaube und ein Teil meiner Zielgruppe nicht. Aus
+diesen Punkten entstehen die guten Posts.
 
 1.
 2.
 3.
 
-## Off limits
+## Tabu
 
-- **Topics I do not post about:**
-- **Clients or numbers I cannot name publicly:**
-- **Claims I am not allowed to make:** (regulated industry, employer policy, NDA)
+- **Themen, über die ich nicht poste:**
+- **Kunden oder Zahlen, die ich nicht öffentlich nennen darf:**
+- **Aussagen, die ich nicht machen darf:** (regulierte Branche, Vorgaben des Arbeitgebers, Verschwiegenheitserklärung)
 
-## Proof I can use
+## Belege, die ich nutzen darf
 
-Real numbers, outcomes and stories I am happy to put my name on. The skills
-will never invent one, so if this section is empty, every draft comes back
-with `{{your number}}` in it.
+Echte Zahlen, Ergebnisse und Geschichten, unter die ich meinen Namen setze.
+Die Skills erfinden nie welche. Bleibt dieser Abschnitt leer, kommt jeder
+Entwurf mit `{{deine Zahl}}` darin zurück.
 
 -
 -

@@ -1,22 +1,24 @@
 #!/usr/bin/env python3
 """
-humanize.py - strip the machine fingerprint out of a draft.
+humanize.py - entfernt die typischen KI-Spuren aus einem deutschen Entwurf.
 
-Three passes, in this order:
+Deutsche Fassung von metingms1, nach Jake Schincariols linkedin-agent-skill (MIT).
 
-  1. INVISIBLE   delete or normalise the characters a human keyboard never
-                 produces: zero-width joiners, word joiners, soft hyphens,
-                 BOMs, Unicode tag characters, non-breaking and narrow spaces.
-                 These survive copy-paste and are the most mechanical tell in
-                 any generated text.
-  2. TYPOGRAPHIC em dash -> comma, en dash -> hyphen, curly quotes -> straight,
-                 ellipsis -> three dots, bullet -> hyphen.
-  3. LEXICAL     replace the slop lexicon in slop.json with plain words,
-                 preserving capitalisation and leaving URLs untouched.
+Drei Durchgänge, in dieser Reihenfolge:
 
-Structural tells (rule-of-three, "not just X, it's Y", hashtag walls) are
-REPORTED, never auto-rewritten - rewriting a sentence's shape needs judgement,
-so that is the model's job, not a regex's.
+  1. UNSICHTBAR  löscht Zeichen, die keine Tastatur tippt: Nullbreite-Zeichen,
+                 Wortverbinder, weiche Trennstriche, BOMs, Unicode-Tag-Zeichen,
+                 geschützte und schmale Leerzeichen. Sie überleben Kopieren
+                 und Einfügen und sind die mechanischste KI-Spur.
+  2. TYPOGRAFIE  langer Gedankenstrich -> Komma, englische Anführungszeichen
+                 -> deutsche „ “, Auslassungszeichen -> drei Punkte,
+                 Aufzählungspunkt -> Bindestrich.
+  3. WORTLISTE   ersetzt die KI-Floskeln aus slop.json durch Alltagsdeutsch,
+                 behält Groß-/Kleinschreibung und lässt Links in Ruhe.
+
+Satzmuster (Dreier-Aufzählung, „Nicht nur X, sondern auch Y“, Hashtag-Wand)
+werden nur GEMELDET, nie automatisch umgeschrieben: Einen Satz umbauen braucht
+Urteilsvermögen, das ist Claudes Aufgabe, nicht die eines Regex.
 
 Usage
   python3 humanize.py draft.txt
@@ -87,7 +89,7 @@ def pass_invisible(text, lex):
     # Any remaining Cf (format) character is invisible by definition.
     stray = [c for c in text if unicodedata.category(c) == "Cf"]
     if stray:
-        hits.append({"name": "other invisible format chars", "count": len(stray),
+        hits.append({"name": "weitere unsichtbare Formatzeichen", "count": len(stray),
                      "action": "delete"})
         text = "".join(c for c in text if unicodedata.category(c) != "Cf")
     return text, hits
@@ -95,6 +97,12 @@ def pass_invisible(text, lex):
 
 def pass_typographic(text, lex):
     hits = []
+    # Englische Anführungszeichen “so” werden zu deutschen „so“.
+    # Deutsche „ “ bleiben stehen: Jede deutsche Handy-Tastatur tippt sie.
+    n = len(re.findall(r"“([^“”„\n]{1,300})”", text))
+    if n:
+        hits.append({"name": "“…” ENGLISCHE ANFÜHRUNGSZEICHEN", "count": n, "to": "„…“"})
+        text = re.sub(r"“([^“”„\n]{1,300})”", r"„\1“", text)
     for entry in lex["typographic"]:
         ch = entry["from"]
         n = text.count(ch)
@@ -127,20 +135,33 @@ def _match_case(src, repl):
 
 
 def pass_lexical(text, lex):
-    """Replace slop words and phrases. Longest first so phrases win."""
+    """Ersetzt Floskeln, die längsten zuerst, damit Wendungen vor Einzelwörtern greifen."""
     hits = []
     entries = sorted(lex["phrases"] + lex["words"],
                      key=lambda e: len(e["find"]), reverse=True)
     for entry in entries:
         find = entry["find"]
-        pattern = re.compile(r"\b" + re.escape(find).replace(r"\ ", r"\s+") + r"\b",
-                             re.IGNORECASE)
-        found = pattern.findall(text)
+        core = re.escape(find).replace(r"\ ", r"\s+")
+        if entry.get("suffix"):
+            core += r"(?P<end>e|en|er|es|em)?"
+        pattern = re.compile(r"\b" + core + r"\b", re.IGNORECASE)
+        found = list(pattern.finditer(text))
         if not found:
             continue
-        hits.append({"find": find, "replace": entry["replace"] or "(deleted)",
+        hits.append({"find": find, "replace": entry["replace"] or "(gelöscht)",
                      "count": len(found), "family": entry["family"]})
-        text = pattern.sub(lambda m: _match_case(m.group(0), entry["replace"]), text)
+        noun = find[0].isupper()
+
+        def swap(m, entry=entry, noun=noun):
+            repl = entry["replace"]
+            if entry.get("suffix") and m.group("end"):
+                repl += m.group("end")
+            src = m.group(0)
+            if noun and not (src.isupper() and len(src) > 1):
+                return repl          # Substantive sind im Deutschen immer groß
+            return _match_case(src, repl)
+
+        text = pattern.sub(swap, text)
     # Clean up after deletions.
     text = re.sub(r"[ \t]{2,}", " ", text)
     text = re.sub(r"(?m)^[ \t]*([,.;:])\s*", "", text)
@@ -149,7 +170,7 @@ def pass_lexical(text, lex):
     text = re.sub(r"\n{3,}", "\n\n", text)
     # An em dash that became a comma, followed by a sentence connective, leaves
     # a splice ("is important, also, it's proof"). Promote it to a full stop.
-    text = re.sub(r",\s*(also|so|still|basically|in the end)\s*,\s*",
+    text = re.sub(r",\s*(also|trotzdem|außerdem|am Ende|deshalb)\s*,\s*",
                   lambda m: ". " + m.group(1)[0].upper() + m.group(1)[1:] + ", ", text)
     return text, hits
 
@@ -172,9 +193,9 @@ def scan_structures(text, lex):
         cv = (var ** 0.5) / mean if mean else 0
         if cv < 0.35:
             flags.append({
-                "name": f"Uniform sentence length (variation {cv:.2f})",
+                "name": f"Alle Sätze gleich lang (Streuung {cv:.2f})",
                 "count": len(lens),
-                "fix": "Break one sentence in half. Let another run long. Machines write even.",
+                "fix": "Einen Satz halbieren, einen anderen lang laufen lassen. Maschinen schreiben gleichmäßig.",
             })
     return flags
 
@@ -201,38 +222,38 @@ def render_report(report, out=sys.stderr):
         + sum(h["count"] for h in report["typographic"]) \
         + sum(h["count"] for h in report["lexical"])
 
-    head("HUMANIZE REPORT")
-    print(f"{total} machine artefacts removed, "
-          f"{len(report['structures'])} structural tells flagged for rewrite", file=out)
+    head("HUMANIZER-BERICHT")
+    print(f"{total} KI-Spuren entfernt, "
+          f"{len(report['structures'])} Satzmuster zum Umschreiben markiert", file=out)
 
     if report["invisible"]:
-        head("1. INVISIBLE CHARACTERS")
+        head("1. UNSICHTBARE ZEICHEN")
         for h in report["invisible"]:
             print(f"  {h['count']:>3}x  {h['name']}  -> {h['action']}", file=out)
     if report["typographic"]:
-        head("2. TYPOGRAPHY")
+        head("2. TYPOGRAFIE")
         for h in report["typographic"]:
             print(f"  {h['count']:>3}x  {h['name']}  -> {h['to']}", file=out)
     if report["lexical"]:
-        head("3. SLOP LEXICON")
+        head("3. FLOSKELN")
         for h in report["lexical"]:
             print(f"  {h['count']:>3}x  {h['find']}  -> {h['replace']}   [{h['family']}]", file=out)
     if report["structures"]:
-        head("4. STRUCTURAL TELLS  (not auto-fixed - rewrite these yourself)")
+        head("4. SATZMUSTER  (nicht automatisch geändert, bitte selbst umschreiben)")
         for h in report["structures"]:
             print(f"  {h['count']:>3}x  {h['name']}\n        {h['fix']}", file=out)
     if not any(report.values()):
-        head("CLEAN")
-        print("  Nothing to strip.", file=out)
+        head("SAUBER")
+        print("  Nichts zu entfernen.", file=out)
     print("", file=out)
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Strip the machine fingerprint out of a draft.")
-    ap.add_argument("input", nargs="?", default="-", help="file, or - for stdin")
-    ap.add_argument("-o", "--out", help="write cleaned text here instead of stdout")
-    ap.add_argument("--report", action="store_true", help="print what changed, to stderr")
-    ap.add_argument("--json", action="store_true", help="emit {text, report} as JSON")
+    ap = argparse.ArgumentParser(description="Entfernt KI-Spuren aus einem deutschen Entwurf.")
+    ap.add_argument("input", nargs="?", default="-", help="Datei, oder - für die Eingabe")
+    ap.add_argument("-o", "--out", help="bereinigten Text in diese Datei schreiben")
+    ap.add_argument("--report", action="store_true", help="zeigen, was geändert wurde")
+    ap.add_argument("--json", action="store_true", help="{text, report} als JSON ausgeben")
     ap.add_argument("--lexicon", default=LEX, help="path to slop.json")
     args = ap.parse_args()
 
@@ -246,7 +267,7 @@ def main():
     if args.out:
         with open(args.out, "w", encoding="utf-8") as fh:
             fh.write(clean)
-        print(f"wrote {args.out}", file=sys.stderr)
+        print(f"gespeichert: {args.out}", file=sys.stderr)
     else:
         sys.stdout.write(clean)
     if args.report:

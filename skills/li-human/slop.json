@@ -1,6 +1,6 @@
 {
-  "version": "1.0",
-  "note": "Lexicon used by humanize.py and detect.py. Replacements are plain-English and keep the sentence grammatical. Edit freely - it is meant to be yours.",
+  "version": "1.0-de",
+  "note": "Deutsche Wortliste für humanize.py und detect.py. Ersetzungen sind schlichtes Alltagsdeutsch und lassen den Satz grammatisch heil. suffix=true heißt: Adjektiv-Endungen (e, en, er, es, em) werden mitgenommen. Die Datei gehört dir, ändere sie, wie du willst.",
   "invisible": [
     {
       "cp": "U+200B",
@@ -91,37 +91,32 @@
   "typographic": [
     {
       "from": "—",
-      "name": "EM DASH",
+      "name": "LANGER GEDANKENSTRICH (Em Dash)",
       "to": ", "
     },
     {
       "from": "–",
-      "name": "EN DASH",
+      "name": "HALBGEVIERTSTRICH (En Dash)",
       "to": "-"
     },
     {
       "from": "‘",
-      "name": "LEFT SINGLE QUOTE",
+      "name": "ENGLISCHES EINFACHES ANFÜHRUNGSZEICHEN",
       "to": "'"
     },
     {
       "from": "’",
-      "name": "RIGHT SINGLE QUOTE",
+      "name": "TYPOGRAFISCHER APOSTROPH",
       "to": "'"
     },
     {
-      "from": "“",
-      "name": "LEFT DOUBLE QUOTE",
-      "to": "\""
-    },
-    {
       "from": "”",
-      "name": "RIGHT DOUBLE QUOTE",
-      "to": "\""
+      "name": "ENGLISCHES SCHLUSS-ANFÜHRUNGSZEICHEN",
+      "to": "“"
     },
     {
       "from": "…",
-      "name": "HORIZONTAL ELLIPSIS",
+      "name": "AUSLASSUNGSZEICHEN",
       "to": "..."
     },
     {
@@ -131,655 +126,549 @@
     },
     {
       "from": "·",
-      "name": "MIDDLE DOT",
+      "name": "MITTELPUNKT",
       "to": "-"
     },
     {
       "from": "•",
-      "name": "BULLET",
+      "name": "AUFZÄHLUNGSPUNKT",
       "to": "-"
     },
     {
       "from": "→",
-      "name": "RIGHTWARDS ARROW",
+      "name": "PFEIL",
       "to": "->"
     }
   ],
   "words": [
     {
-      "find": "delve into",
-      "replace": "look at",
-      "family": "verbs"
+      "find": "darüber hinaus",
+      "replace": "außerdem",
+      "family": "verbindungen"
     },
     {
-      "find": "delve",
-      "replace": "look",
-      "family": "verbs"
+      "find": "des Weiteren",
+      "replace": "außerdem",
+      "family": "verbindungen"
     },
     {
-      "find": "dive deep into",
-      "replace": "get into",
-      "family": "verbs"
+      "find": "zudem",
+      "replace": "außerdem",
+      "family": "verbindungen"
     },
     {
-      "find": "deep dive",
-      "replace": "breakdown",
-      "family": "nouns"
+      "find": "nichtsdestotrotz",
+      "replace": "trotzdem",
+      "family": "verbindungen"
     },
     {
-      "find": "leverage",
-      "replace": "use",
-      "family": "verbs"
+      "find": "letztendlich",
+      "replace": "am Ende",
+      "family": "verbindungen"
     },
     {
-      "find": "leveraging",
-      "replace": "using",
-      "family": "verbs"
+      "find": "letztlich",
+      "replace": "am Ende",
+      "family": "verbindungen"
     },
     {
-      "find": "utilize",
-      "replace": "use",
-      "family": "verbs"
+      "find": "folglich",
+      "replace": "deshalb",
+      "family": "verbindungen"
     },
     {
-      "find": "utilizing",
-      "replace": "using",
-      "family": "verbs"
+      "find": "somit",
+      "replace": "damit",
+      "family": "verbindungen"
     },
     {
-      "find": "harness",
-      "replace": "use",
-      "family": "verbs"
+      "find": "insbesondere",
+      "replace": "vor allem",
+      "family": "verbindungen"
     },
     {
-      "find": "embark on",
-      "replace": "start",
-      "family": "verbs"
+      "find": "zweifellos",
+      "replace": "klar",
+      "family": "verstärker"
     },
     {
-      "find": "foster",
-      "replace": "build",
-      "family": "verbs"
+      "find": "zweifelsohne",
+      "replace": "klar",
+      "family": "verstärker"
     },
     {
-      "find": "facilitate",
-      "replace": "help",
-      "family": "verbs"
+      "find": "in der Tat",
+      "replace": "tatsächlich",
+      "family": "verstärker"
     },
     {
-      "find": "showcase",
-      "replace": "show",
-      "family": "verbs"
+      "find": "im Folgenden",
+      "replace": "hier",
+      "family": "verbindungen"
     },
     {
-      "find": "unlock",
-      "replace": "get",
-      "family": "verbs"
+      "find": "ganzheitlich",
+      "replace": "umfassend",
+      "family": "adjektive",
+      "suffix": true
     },
     {
-      "find": "elevate",
-      "replace": "improve",
-      "family": "verbs"
+      "find": "nahtlos",
+      "replace": "reibungslos",
+      "family": "adjektive",
+      "suffix": true
     },
     {
-      "find": "streamline",
-      "replace": "simplify",
-      "family": "verbs"
+      "find": "maßgeschneidert",
+      "replace": "passend",
+      "family": "adjektive",
+      "suffix": true
     },
     {
-      "find": "spearhead",
-      "replace": "lead",
-      "family": "verbs"
+      "find": "revolutionär",
+      "replace": "neu",
+      "family": "adjektive",
+      "suffix": true
     },
     {
-      "find": "underscore",
-      "replace": "show",
-      "family": "verbs"
+      "find": "bahnbrechend",
+      "replace": "neu",
+      "family": "adjektive",
+      "suffix": true
     },
     {
-      "find": "underscores",
-      "replace": "shows",
-      "family": "verbs"
+      "find": "innovativ",
+      "replace": "neu",
+      "family": "adjektive",
+      "suffix": true
     },
     {
-      "find": "cultivate",
-      "replace": "build",
-      "family": "verbs"
+      "find": "vielfältig",
+      "replace": "viel",
+      "family": "adjektive",
+      "suffix": true
     },
     {
-      "find": "amplify",
-      "replace": "boost",
-      "family": "verbs"
+      "find": "facettenreich",
+      "replace": "vielseitig",
+      "family": "adjektive",
+      "suffix": true
     },
     {
-      "find": "curate",
-      "replace": "pick",
-      "family": "verbs"
+      "find": "essenziell",
+      "replace": "wichtig",
+      "family": "adjektive",
+      "suffix": true
     },
     {
-      "find": "curated",
-      "replace": "picked",
-      "family": "verbs"
-    },
-    {
-      "find": "empower",
-      "replace": "let",
-      "family": "verbs"
-    },
-    {
-      "find": "revolutionize",
-      "replace": "change",
-      "family": "verbs"
-    },
-    {
-      "find": "transformative",
-      "replace": "big",
-      "family": "adjectives"
+      "find": "essentiell",
+      "replace": "wichtig",
+      "family": "adjektive",
+      "suffix": true
     },
     {
       "find": "robust",
-      "replace": "solid",
-      "family": "adjectives"
+      "replace": "stabil",
+      "family": "adjektive",
+      "suffix": true
     },
     {
-      "find": "seamless",
-      "replace": "clean",
-      "family": "adjectives"
+      "find": "wertvoll",
+      "replace": "gut",
+      "family": "adjektive",
+      "suffix": true
     },
     {
-      "find": "seamlessly",
-      "replace": "cleanly",
-      "family": "adjectives"
+      "find": "zahlreich",
+      "replace": "viel",
+      "family": "adjektive",
+      "suffix": true
     },
     {
-      "find": "pivotal",
-      "replace": "key",
-      "family": "adjectives"
+      "find": "unverzichtbar",
+      "replace": "wichtig",
+      "family": "adjektive",
+      "suffix": true
     },
     {
-      "find": "crucial",
-      "replace": "important",
-      "family": "adjectives"
+      "find": "transformativ",
+      "replace": "neu",
+      "family": "adjektive",
+      "suffix": true
     },
     {
-      "find": "vital",
-      "replace": "important",
-      "family": "adjectives"
+      "find": "Gamechanger",
+      "replace": "großer Schritt",
+      "family": "substantive"
     },
     {
-      "find": "comprehensive",
-      "replace": "complete",
-      "family": "adjectives"
+      "find": "Game-Changer",
+      "replace": "großer Schritt",
+      "family": "substantive"
     },
     {
-      "find": "cutting-edge",
-      "replace": "new",
-      "family": "adjectives"
+      "find": "Mehrwert",
+      "replace": "Nutzen",
+      "family": "substantive"
     },
     {
-      "find": "game-changing",
-      "replace": "big",
-      "family": "adjectives"
+      "find": "Synergien",
+      "replace": "Zusammenarbeit",
+      "family": "substantive"
     },
     {
-      "find": "game-changer",
-      "replace": "big deal",
-      "family": "nouns"
+      "find": "Synergie",
+      "replace": "Zusammenarbeit",
+      "family": "substantive"
     },
     {
-      "find": "groundbreaking",
-      "replace": "new",
-      "family": "adjectives"
+      "find": "Herausforderungen",
+      "replace": "Probleme",
+      "family": "substantive"
     },
     {
-      "find": "unparalleled",
-      "replace": "unmatched",
-      "family": "adjectives"
+      "find": "beleuchten",
+      "replace": "anschauen",
+      "family": "verben"
     },
     {
-      "find": "invaluable",
-      "replace": "useful",
-      "family": "adjectives"
+      "find": "beleuchtet",
+      "replace": "schaut an",
+      "family": "verben"
     },
     {
-      "find": "meticulous",
-      "replace": "careful",
-      "family": "adjectives"
+      "find": "eintauchen",
+      "replace": "einsteigen",
+      "family": "verben"
     },
     {
-      "find": "meticulously",
-      "replace": "carefully",
-      "family": "adjectives"
+      "find": "unterstreicht",
+      "replace": "zeigt",
+      "family": "verben"
     },
     {
-      "find": "myriad of",
-      "replace": "many",
-      "family": "adjectives"
+      "find": "unterstreichen",
+      "replace": "zeigen",
+      "family": "verben"
     },
     {
-      "find": "myriad",
-      "replace": "many",
-      "family": "adjectives"
+      "find": "fungiert als",
+      "replace": "ist",
+      "family": "verben"
     },
     {
-      "find": "multifaceted",
-      "replace": "complicated",
-      "family": "adjectives"
-    },
-    {
-      "find": "holistic",
-      "replace": "whole",
-      "family": "adjectives"
-    },
-    {
-      "find": "bespoke",
-      "replace": "custom",
-      "family": "adjectives"
-    },
-    {
-      "find": "innovative",
-      "replace": "new",
-      "family": "adjectives"
-    },
-    {
-      "find": "profound",
-      "replace": "big",
-      "family": "adjectives"
-    },
-    {
-      "find": "remarkable",
-      "replace": "notable",
-      "family": "adjectives"
-    },
-    {
-      "find": "compelling",
-      "replace": "convincing",
-      "family": "adjectives"
-    },
-    {
-      "find": "tapestry",
-      "replace": "mix",
-      "family": "nouns"
-    },
-    {
-      "find": "realm",
-      "replace": "world",
-      "family": "nouns"
-    },
-    {
-      "find": "landscape",
-      "replace": "market",
-      "family": "nouns"
-    },
-    {
-      "find": "journey",
-      "replace": "process",
-      "family": "nouns"
-    },
-    {
-      "find": "testament to",
-      "replace": "proof of",
-      "family": "nouns"
-    },
-    {
-      "find": "cornerstone",
-      "replace": "base",
-      "family": "nouns"
-    },
-    {
-      "find": "beacon",
-      "replace": "signal",
-      "family": "nouns"
-    },
-    {
-      "find": "paradigm",
-      "replace": "model",
-      "family": "nouns"
-    },
-    {
-      "find": "synergy",
-      "replace": "overlap",
-      "family": "nouns"
-    },
-    {
-      "find": "ecosystem",
-      "replace": "system",
-      "family": "nouns"
-    },
-    {
-      "find": "treasure trove",
-      "replace": "pile",
-      "family": "nouns"
-    },
-    {
-      "find": "plethora of",
-      "replace": "lots of",
-      "family": "nouns"
-    },
-    {
-      "find": "plethora",
-      "replace": "lots",
-      "family": "nouns"
-    },
-    {
-      "find": "arsenal",
-      "replace": "set",
-      "family": "nouns"
-    },
-    {
-      "find": "north star",
-      "replace": "goal",
-      "family": "nouns"
-    },
-    {
-      "find": "moreover",
-      "replace": "also",
-      "family": "connectives"
-    },
-    {
-      "find": "furthermore",
-      "replace": "also",
-      "family": "connectives"
-    },
-    {
-      "find": "additionally",
-      "replace": "also",
-      "family": "connectives"
-    },
-    {
-      "find": "nevertheless",
-      "replace": "still",
-      "family": "connectives"
-    },
-    {
-      "find": "consequently",
-      "replace": "so",
-      "family": "connectives"
-    },
-    {
-      "find": "thus",
-      "replace": "so",
-      "family": "connectives"
-    },
-    {
-      "find": "hence",
-      "replace": "so",
-      "family": "connectives"
-    },
-    {
-      "find": "notably",
-      "replace": "",
-      "family": "connectives"
-    },
-    {
-      "find": "importantly",
-      "replace": "",
-      "family": "connectives"
-    },
-    {
-      "find": "ultimately",
-      "replace": "in the end",
-      "family": "connectives"
-    },
-    {
-      "find": "in essence",
-      "replace": "basically",
-      "family": "connectives"
-    },
-    {
-      "find": "in conclusion",
-      "replace": "so",
-      "family": "connectives"
-    },
-    {
-      "find": "when it comes to",
-      "replace": "with",
-      "family": "connectives"
-    },
-    {
-      "find": "in order to",
-      "replace": "to",
-      "family": "connectives"
-    },
-    {
-      "find": "a wide range of",
-      "replace": "many",
-      "family": "connectives"
-    },
-    {
-      "find": "it is worth noting that",
-      "replace": "note that",
-      "family": "connectives"
+      "find": "fungieren als",
+      "replace": "sind",
+      "family": "verben"
     }
   ],
   "phrases": [
     {
-      "find": "in today's fast-paced world",
-      "replace": "right now",
-      "family": "openers"
+      "find": "in der heutigen schnelllebigen Welt",
+      "replace": "heute",
+      "family": "einstiege"
     },
     {
-      "find": "in today's digital age",
-      "replace": "right now",
-      "family": "openers"
+      "find": "in der heutigen digitalen Welt",
+      "replace": "heute",
+      "family": "einstiege"
     },
     {
-      "find": "in the ever-evolving landscape of",
-      "replace": "in",
-      "family": "openers"
+      "find": "in der heutigen Zeit",
+      "replace": "heute",
+      "family": "einstiege"
     },
     {
-      "find": "in the ever-changing world of",
-      "replace": "in",
-      "family": "openers"
+      "find": "in unserer schnelllebigen Welt",
+      "replace": "heute",
+      "family": "einstiege"
     },
     {
-      "find": "let's face it",
-      "replace": "",
-      "family": "openers"
+      "find": "in Zeiten von",
+      "replace": "mit",
+      "family": "einstiege"
     },
     {
-      "find": "here's the thing",
-      "replace": "",
-      "family": "openers"
+      "find": "spielt eine zentrale Rolle",
+      "replace": "ist wichtig",
+      "family": "floskeln"
     },
     {
-      "find": "picture this",
-      "replace": "",
-      "family": "openers"
+      "find": "spielt eine entscheidende Rolle",
+      "replace": "ist wichtig",
+      "family": "floskeln"
     },
     {
-      "find": "imagine a world where",
-      "replace": "imagine if",
-      "family": "openers"
+      "find": "spielen eine zentrale Rolle",
+      "replace": "sind wichtig",
+      "family": "floskeln"
     },
     {
-      "find": "it's no secret that",
-      "replace": "",
-      "family": "openers"
+      "find": "ein entscheidender Faktor",
+      "replace": "wichtig",
+      "family": "floskeln"
     },
     {
-      "find": "we've all been there",
-      "replace": "",
-      "family": "openers"
+      "find": "von entscheidender Bedeutung",
+      "replace": "wichtig",
+      "family": "floskeln"
     },
     {
-      "find": "let that sink in",
-      "replace": "",
-      "family": "closers"
+      "find": "von zentraler Bedeutung",
+      "replace": "wichtig",
+      "family": "floskeln"
     },
     {
-      "find": "the choice is yours",
-      "replace": "",
-      "family": "closers"
+      "find": "auf das nächste Level heben",
+      "replace": "besser machen",
+      "family": "floskeln"
     },
     {
-      "find": "food for thought",
-      "replace": "",
-      "family": "closers"
+      "find": "auf ein neues Level heben",
+      "replace": "besser machen",
+      "family": "floskeln"
     },
     {
-      "find": "the future is here",
-      "replace": "",
-      "family": "closers"
+      "find": "auf die nächste Stufe heben",
+      "replace": "besser machen",
+      "family": "floskeln"
     },
     {
-      "find": "what are your thoughts?",
-      "replace": "",
-      "family": "closers"
+      "find": "der Schlüssel zum Erfolg",
+      "replace": "der Trick",
+      "family": "floskeln"
     },
     {
-      "find": "drop a comment below",
-      "replace": "",
-      "family": "closers"
+      "find": "Herausforderungen meistern",
+      "replace": "Probleme lösen",
+      "family": "floskeln"
     },
     {
-      "find": "at the end of the day",
-      "replace": "",
-      "family": "closers"
+      "find": "Mehrwert schaffen",
+      "replace": "helfen",
+      "family": "floskeln"
     },
     {
-      "find": "needle-moving",
-      "replace": "useful",
-      "family": "closers"
+      "find": "meine Reise",
+      "replace": "mein Weg",
+      "family": "floskeln"
     },
     {
-      "find": "move the needle",
-      "replace": "make a difference",
-      "family": "closers"
+      "find": "unsere Reise",
+      "replace": "unser Weg",
+      "family": "floskeln"
     },
     {
-      "find": "a testament to",
-      "replace": "proof of",
-      "family": "nouns"
+      "find": "deine Reise",
+      "replace": "dein Weg",
+      "family": "floskeln"
     },
     {
-      "find": "had the opportunity to",
-      "replace": "got to",
-      "family": "connectives"
+      "find": "tiefer eintauchen",
+      "replace": "genauer hinschauen",
+      "family": "floskeln"
     },
     {
-      "find": "i am excited to announce",
-      "replace": "",
-      "family": "openers"
+      "find": "wertvolle Einblicke",
+      "replace": "echte Einblicke",
+      "family": "floskeln"
     },
     {
-      "find": "i'm thrilled to share",
-      "replace": "",
-      "family": "openers"
+      "find": "volles Potenzial entfalten",
+      "replace": "alles rausholen",
+      "family": "floskeln"
     },
     {
-      "find": "i am humbled to",
-      "replace": "",
-      "family": "openers"
+      "find": "volle Potenzial ausschöpfen",
+      "replace": "alles rausholen",
+      "family": "floskeln"
     },
     {
-      "find": "without further ado",
-      "replace": "",
-      "family": "openers"
+      "find": "volles Potenzial ausschöpfen",
+      "replace": "alles rausholen",
+      "family": "floskeln"
     },
     {
-      "find": "buckle up",
-      "replace": "",
-      "family": "openers"
+      "find": "eine zentrale Rolle spielt",
+      "replace": "wichtig ist",
+      "family": "floskeln"
     },
     {
-      "find": "the harsh truth is",
-      "replace": "",
-      "family": "openers"
+      "find": "eine entscheidende Rolle spielt",
+      "replace": "wichtig ist",
+      "family": "floskeln"
     },
     {
-      "find": "spoiler alert",
-      "replace": "",
-      "family": "openers"
+      "find": "eine zentrale Rolle spielen",
+      "replace": "wichtig sind",
+      "family": "floskeln"
     },
     {
-      "find": "read that again",
-      "replace": "",
-      "family": "closers"
+      "find": "ein echter Gamechanger",
+      "replace": "ein großer Schritt",
+      "family": "floskeln"
     },
     {
-      "find": "you're welcome",
-      "replace": "",
-      "family": "closers"
+      "find": "ein echter Game-Changer",
+      "replace": "ein großer Schritt",
+      "family": "floskeln"
     },
     {
-      "find": "save this for later",
-      "replace": "",
-      "family": "closers"
+      "find": "ihr volles Potenzial entfalten",
+      "replace": "alles rausholen",
+      "family": "floskeln"
     },
     {
-      "find": "who's with me",
-      "replace": "",
-      "family": "closers"
+      "find": "ihr volles Potenzial ausschöpfen",
+      "replace": "alles rausholen",
+      "family": "floskeln"
+    },
+    {
+      "find": "sein volles Potenzial entfalten",
+      "replace": "alles rausholen",
+      "family": "floskeln"
+    },
+    {
+      "find": "sein volles Potenzial ausschöpfen",
+      "replace": "alles rausholen",
+      "family": "floskeln"
+    },
+    {
+      "find": "dein volles Potenzial entfalten",
+      "replace": "alles rausholen",
+      "family": "floskeln"
+    },
+    {
+      "find": "dein volles Potenzial ausschöpfen",
+      "replace": "alles rausholen",
+      "family": "floskeln"
+    },
+    {
+      "find": "mein volles Potenzial entfalten",
+      "replace": "alles rausholen",
+      "family": "floskeln"
+    },
+    {
+      "find": "mein volles Potenzial ausschöpfen",
+      "replace": "alles rausholen",
+      "family": "floskeln"
+    },
+    {
+      "find": "unser volles Potenzial entfalten",
+      "replace": "alles rausholen",
+      "family": "floskeln"
+    },
+    {
+      "find": "unser volles Potenzial ausschöpfen",
+      "replace": "alles rausholen",
+      "family": "floskeln"
+    },
+    {
+      "find": "euer volles Potenzial entfalten",
+      "replace": "alles rausholen",
+      "family": "floskeln"
+    },
+    {
+      "find": "euer volles Potenzial ausschöpfen",
+      "replace": "alles rausholen",
+      "family": "floskeln"
+    },
+    {
+      "find": "das volle Potenzial ausschöpfen",
+      "replace": "alles rausholen",
+      "family": "floskeln"
     }
   ],
   "structures": [
     {
-      "id": "not-just",
-      "regex": "(?i)\\bit'?s not (?:just|only) [^.!?\\n]{2,60}[,.] it'?s\\b",
-      "name": "\"It's not just X, it's Y\"",
-      "fix": "Say the one thing you actually mean. Delete the setup half."
+      "id": "nicht-nur",
+      "regex": "(?i)\\bnicht nur\\b[^.!?\\n]{2,80}\\bsondern (?:auch\\b)?",
+      "name": "„Nicht nur X, sondern auch Y“",
+      "fix": "In zwei Sätze teilen oder die schwächere Hälfte streichen."
     },
     {
-      "id": "not-only",
-      "regex": "(?i)\\bnot only\\b[^.!?\\n]{2,80}\\bbut also\\b",
-      "name": "\"Not only X but also Y\"",
-      "fix": "Split into two sentences, or drop the weaker half."
+      "id": "es-geht-nicht",
+      "regex": "(?i)\\bes geht nicht (?:nur )?um [^.!?\\n]{2,60}[.,!] (?:es geht|sondern) um\\b",
+      "name": "„Es geht nicht um X. Es geht um Y.“",
+      "fix": "Mit Y anfangen. Die Umkehrung verrät die KI."
     },
     {
-      "id": "isnt-about",
-      "regex": "(?i)\\b(?:this|it) is(?:n'?t| not) about [^.!?\\n]{2,60}[.!] it'?s about\\b",
-      "name": "\"It isn't about X. It's about Y.\"",
-      "fix": "Lead with Y. The reversal is the tell."
+      "id": "das-ergebnis",
+      "regex": "(?i)^\\s*(?:das ergebnis|der clou|das beste|der haken|der trick|die lösung)\\?\\s*$",
+      "name": "Inszenierte Ein-Wort-Frage als eigene Zeile",
+      "fix": "Direkt im Satz beantworten, statt eine Enthüllung aufzubauen."
     },
     {
-      "id": "the-result",
-      "regex": "(?i)^\\s*(?:the result|the best part|the kicker|the catch)\\?\\s*$",
-      "name": "One-word rhetorical question line",
-      "fix": "Answer it inline instead of staging a reveal."
+      "id": "hier-gelernt",
+      "regex": "(?i)\\b(?:hier ist|das ist), was ich gelernt habe\\b|\\bdas habe ich (?:daraus )?gelernt:",
+      "name": "„Hier ist, was ich gelernt habe“",
+      "fix": "Die Lehre einfach sagen, ohne Ankündigung."
     },
     {
-      "id": "heres-what",
-      "regex": "(?i)\\bhere'?s what (?:i|we) learned\\b",
-      "name": "\"Here's what I learned\"",
-      "fix": "State the lesson. Skip the announcement."
+      "id": "dreier",
+      "regex": "(?i)\\b(?:\\w+ ){0,2}\\w+, (?:\\w+ ){0,2}\\w+ und (?:\\w+ ){0,2}\\w+[.!]",
+      "name": "Dreier-Aufzählung",
+      "fix": "Zwei Dinge oder vier. Drei ist der Standard-Takt der KI."
     },
     {
-      "id": "triad",
-      "regex": "(?i)\\b\\w+, \\w+, and \\w+\\.",
-      "name": "Rule-of-three triad",
-      "fix": "Two items or four. Three is the model's default rhythm."
+      "id": "rakete",
+      "regex": "[\\U0001F680\\U0001F525\\U0001F4A1✨\\U0001F3AF\\U0001F447]",
+      "name": "Raketen-, Feuer-, Glühbirnen-, Glitzer-, Zielscheiben- oder Finger-nach-unten-Emoji",
+      "fix": "Höchstens ein Emoji, und keins von diesen."
     },
     {
-      "id": "rocket",
-      "regex": "[\\U0001F680\\U0001F525\\U0001F4A1\\u2728\\U0001F3AF]",
-      "name": "Rocket / fire / bulb / sparkle / dart emoji",
-      "fix": "One emoji max, and not one of these five."
-    },
-    {
-      "id": "hashtag-wall",
+      "id": "hashtag-wand",
       "regex": "(?:#\\w+[ \\t]*){5,}",
-      "name": "Hashtag wall (5+)",
-      "fix": "Three hashtags. LinkedIn stopped rewarding the wall."
+      "name": "Hashtag-Wand (5+)",
+      "fix": "Drei Hashtags reichen. LinkedIn belohnt die Wand nicht mehr."
     },
     {
-      "id": "as-an-ai",
-      "regex": "(?i)\\bas an ai\\b|\\bas a language model\\b",
-      "name": "Model self-reference",
-      "fix": "Delete the sentence."
+      "id": "als-ki",
+      "regex": "(?i)\\bals (?:eine )?ki\\b|\\bals sprachmodell\\b",
+      "name": "Die KI spricht über sich selbst",
+      "fix": "Satz löschen."
     },
     {
-      "id": "in-summary",
-      "regex": "(?i)^\\s*(?:in summary|to summarize|in conclusion)\\b",
-      "name": "Essay-closer opener",
-      "fix": "A post does not need a conclusion paragraph."
+      "id": "fazit",
+      "regex": "(?i)^\\s*(?:fazit|zusammenfassend|abschließend|alles in allem)\\b",
+      "name": "Aufsatz-Schluss",
+      "fix": "Ein Post braucht keinen Schlussabsatz."
     },
     {
-      "id": "engagement-bait",
-      "regex": "(?i)\\b(?:agree\\?|thoughts\\?|who else\\b|am i wrong\\?)\\s*$",
-      "name": "Reflex engagement bait",
-      "fix": "Ask a question only you could ask, about the specific thing above it."
+      "id": "engagement",
+      "regex": "(?i)(?:was denkt ihr|wie seht ihr das|seht ihr das auch so|wer kennt(?:'s| das)|eure meinung|stimmt ihr zu|was meint ihr)\\s*\\??\\s*$",
+      "name": "Reflex-Frage zum Mitmachen",
+      "fix": "Stell eine Frage, die nur du stellen kannst, zu genau dem Thema darüber."
+    },
+    {
+      "id": "tauchen",
+      "regex": "(?i)\\btauchen wir (?:tiefer )?ein\\b|\\blass(?:t)? uns (?:einen blick|eintauchen)\\b",
+      "name": "„Tauchen wir ein“ / „Lass uns einen Blick werfen“",
+      "fix": "Direkt zur Sache kommen."
+    },
+    {
+      "id": "wichtig-zu",
+      "regex": "(?i)\\b(?:es ist|ist es) (?:wichtig|entscheidend) zu (?:beachten|betonen|verstehen)\\b",
+      "name": "„Es ist wichtig zu beachten …“",
+      "fix": "Die Sache selbst sagen, ohne Ankündigung."
+    },
+    {
+      "id": "welt-in-der",
+      "regex": "(?i)\\bin einer welt, in der\\b",
+      "name": "„In einer Welt, in der …“",
+      "fix": "Mit dem konkreten Fall anfangen."
+    },
+    {
+      "id": "sacken",
+      "regex": "(?i)\\blass(?:t)? das (?:mal )?sacken\\b",
+      "name": "„Lass das mal sacken“",
+      "fix": "Streichen. Der Satz davor muss allein wirken."
+    },
+    {
+      "id": "hoffe-hilft",
+      "regex": "(?i)\\bich hoffe, (?:das|dies) hilft\\b|\\bgroßartige frage\\b",
+      "name": "Chatbot-Höflichkeit",
+      "fix": "Streichen."
     }
   ]
 }

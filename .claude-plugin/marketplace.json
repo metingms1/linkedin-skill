@@ -1,18 +1,18 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "linkedin-agent-skill",
-  "description": "The LinkedIn agent skill pack for Claude",
+  "name": "linkedin-skill",
+  "description": "Der deutsche LinkedIn-Skill für Claude",
   "owner": {
-    "name": "Jake Schincariol",
-    "url": "https://opusjake.ai"
+    "name": "Metin",
+    "url": "https://metingms.de"
   },
   "plugins": [
     {
-      "name": "linkedin-agent",
-      "description": "Eleven Claude skills that run a LinkedIn account, including a humanizer that strips the AI fingerprint and scores the draft on a five-check panel.",
+      "name": "linkedin-skill",
+      "description": "11 deutsche Claude-Skills für LinkedIn, mit einem Humanizer, der KI-Spuren entfernt und den Entwurf mit fünf Prüfungen bewertet.",
       "source": "./",
       "category": "productivity",
-      "homepage": "https://opusjake.ai/r/linkedin-agent"
+      "homepage": "https://github.com/metingms1/linkedin-skill"
     }
   ]
 }

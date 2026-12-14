@@ -1,91 +1,107 @@
 ---
 name: li-comment
 description: >-
-  Write comments on other people's LinkedIn posts that read as a person with an
-  opinion, not a bot. Use when the user pastes a post and wants a comment, says
-  "comment on this", "engage with this", "what do I say here", or wants a batch
-  of comments for their engagement round.
+  Schreibt Kommentare unter fremde LinkedIn-Posts, die nach einem Menschen mit
+  Meinung klingen und nicht nach einem Bot. Nutzen, wenn der Nutzer einen
+  Post einfügt und einen Kommentar für LinkedIn will, „kommentier das“, „was
+  schreibe ich darunter“, „Kommentar schreiben“ sagt oder mehrere Kommentare
+  für seine tägliche Kommentar-Runde braucht. Auch bei: "comment on this",
+  "engage with this", "what do I say here".
 ---
 
 # li-comment
 
-Commenting is the highest-leverage thing on LinkedIn and the easiest to do
-badly. A comment on a post with 400 reactions gets seen by more people than
-most of your own posts. A generic one gets seen by nobody and costs you
-credibility with the author.
+Kommentieren ist der größte Hebel auf LinkedIn und am leichtesten schlecht zu
+machen. Ein Kommentar unter einem Post mit 400 Reaktionen wird von mehr Leuten
+gesehen als die meisten eigenen Posts. Ein beliebiger Kommentar wird von
+niemandem gesehen und kostet Ansehen beim Autor.
 
-## Input
+## Sprache
 
-The user pastes the post text (and the author's name and role if they have
-it). If they paste a screenshot, read it. If they give you a URL you cannot
-open, ask them to paste the text - do not guess what the post said, and do not
-use browser automation to scrape the feed.
+- Schreib in der Sprache des Posts. Ist er deutsch, auf Deutsch. Sonst gilt
+  die Sprache aus `~/.claude/linkedin/voice.md`.
+- Du oder Sie: Übernimm die Anrede, die der Autor im Post benutzt. Ist sie
+  nicht erkennbar, gilt die `voice.md`.
+- Deutsche Anführungszeichen „so“, keine langen Gedankenstriche.
 
-## The nine comment types
+## Eingabe
 
-Pick by what the post actually is. Never default to type 1.
+Der Nutzer fügt den Text des Posts ein (und Name und Rolle des Autors, falls
+er sie hat). Schickt er einen Screenshot, lies ihn. Gibt er dir eine URL, die
+du nicht öffnen kannst, bitte ihn, den Text einzufügen. Rate nicht, was im
+Post stand, und lies den Feed nicht per Browser-Automatisierung aus.
 
-| # | type | when | shape |
+## Die neun Kommentar-Typen
+
+Wähl danach, was der Post tatsächlich ist. Nimm nie automatisch Typ 1.
+
+| # | Typ | wann | Form |
 | --- | --- | --- | --- |
-| 1 | **Add a datum** | post makes a claim you can support with a number | "We saw the same thing: 40% of our..." |
-| 2 | **Add the missing case** | post is right but incomplete | "This holds until {condition}. Then..." |
-| 3 | **Respectful disagree** | you genuinely think it is wrong | name the agreement first, then the fork |
-| 4 | **Extend one line** | one sentence in the post is the good one | quote it, then build on it |
-| 5 | **Ask the real question** | post skipped the hard part | one question, specific, no "curious to hear" |
-| 6 | **The receipt** | you have done the thing they described | what happened, in two sentences |
-| 7 | **The correction** | there is a factual error | be right, be brief, be kind, be sure |
-| 8 | **The reframe** | the post has the right facts and the wrong frame | "Another way to read this:" |
-| 9 | **The one-liner** | the post needs nothing, you want presence | under 12 words, must be funny or true |
+| 1 | **Zahl beisteuern** | der Post behauptet etwas, das du mit einer Zahl stützen kannst | „Bei uns genauso: 40 % unserer ...“ |
+| 2 | **Fehlenden Fall ergänzen** | der Post stimmt, ist aber unvollständig | „Das gilt, bis {Bedingung}. Dann ...“ |
+| 3 | **Respektvoll widersprechen** | du hältst es wirklich für falsch | erst die Zustimmung nennen, dann die Abzweigung |
+| 4 | **Einen Satz weiterdenken** | ein Satz im Post ist der starke | ihn zitieren und darauf aufbauen |
+| 5 | **Die echte Frage stellen** | der Post hat den schwierigen Teil ausgelassen | eine Frage, konkret, kein „Mich würde interessieren“ |
+| 6 | **Der Erfahrungsbeleg** | du hast genau das selbst gemacht | was passiert ist, in zwei Sätzen |
+| 7 | **Die Korrektur** | es gibt einen sachlichen Fehler | richtig, kurz, freundlich und sicher sein |
+| 8 | **Neu einordnen** | die Fakten stimmen, der Blickwinkel nicht | „Man kann das auch so lesen:“ |
+| 9 | **Der Einzeiler** | der Post braucht nichts, du willst sichtbar sein | unter 12 Wörtern, muss witzig oder wahr sein |
 
-## Rules
+## Regeln
 
-- **2 to 4 sentences.** Longer reads as a hijack. Shorter reads as filler.
-- **Never open with "Great post"**, "Love this", "So true", "Couldn't agree
-  more", "This resonates", or the author's first name followed by an
-  exclamation mark. All six are invisible.
-- **No emoji openers.** No 🔥 or 👏 as a first character.
-- **Never restate the post.** The author knows what they wrote and so does
-  everyone reading.
-- **One idea.** A comment with two points reads as a blog attempt.
-- **Say the specific thing.** If the comment could sit under any post on the
-  topic, it is not a comment, it is noise.
-- **Disagreement is allowed and works**, but the agreement has to come first
-  and be real.
+- **2 bis 4 Sätze.** Länger wirkt, als würdest du den Post kapern. Kürzer
+  wirkt wie Füllstoff.
+- **Nie mit „Toller Beitrag“ anfangen**, auch nicht mit „Love it“, „So
+  wahr“, „Dem ist nichts hinzuzufügen“, „Das spricht mir aus der Seele“ oder
+  dem Vornamen des Autors mit Ausrufezeichen. Alle sechs sind unsichtbar.
+- **Kein Emoji am Anfang.** Kein 🔥 oder 👏 als erstes Zeichen.
+- **Den Post nie nacherzählen.** Der Autor weiß, was er geschrieben hat, und
+  alle anderen Leser auch.
+- **Ein Gedanke.** Ein Kommentar mit zwei Punkten wirkt wie ein
+  Blogartikel-Versuch.
+- **Sag das Konkrete.** Könnte der Kommentar unter jedem Post zum Thema
+  stehen, ist er kein Kommentar, sondern Rauschen.
+- **Widerspruch ist erlaubt und funktioniert**, aber die Zustimmung kommt
+  zuerst und muss echt sein.
 
-## Output
+## Ausgabe
 
-Give **two options of different types**, labelled, plus a one-line reason for
-the one you would post. Run both through `/li-human` first - a comment with an
-em dash in it is more obviously machine-written than a post, because comments
-are short and people read them closely.
+Gib **zwei Varianten unterschiedlicher Typen**, beschriftet, plus einen Satz,
+welche du posten würdest und warum. Schick beide vorher durch `/li-human`: Ein
+Kommentar mit Gedankenstrich verrät die Maschine noch deutlicher als ein Post,
+weil Kommentare kurz sind und genau gelesen werden.
+
+Die Zahlen im Beispiel sind nur zur Veranschaulichung.
 
 ```
-COMMENT OPTIONS  (on @author's post about hiring)
+KOMMENTAR-VARIANTEN  (zum Post von @Autorin über Recruiting)
 
-[6 · Receipt]
-We tried the no-resume version of this for 3 hires last year. Two were the
-best hires we made. The third was a disaster, and the difference was whether
-they had done the actual job before, not how they interviewed.
+[6 · Erfahrungsbeleg]
+Wir haben das letztes Jahr bei 3 Einstellungen ohne Lebenslauf probiert. Zwei
+davon waren unsere besten Leute. Die dritte war ein Reinfall, und der
+Unterschied lag darin, ob sie den Job schon mal gemacht hatten, nicht im
+Gespräch.
 
-[3 · Respectful disagree]
-Agree on the signal problem. But the fix that worked for us was not removing
-the resume, it was giving every candidate the same 90-minute paid task. Same
-outcome, far less argument internally.
+[3 · Respektvoll widersprechen]
+Beim Problem mit den Signalen bin ich bei dir. Geholfen hat bei uns aber nicht,
+den Lebenslauf wegzulassen, sondern allen dieselbe bezahlte Probeaufgabe von
+90 Minuten zu geben. Gleiches Ergebnis, viel weniger Diskussion intern.
 
-Post the first. It is your own data and it concedes a failure, which is the
-part people reply to.
+Nimm den ersten. Es sind deine eigenen Zahlen und er gibt einen Fehlschlag zu,
+und genau darauf antworten die Leute.
 ```
 
-## Batch mode
+## Serienmodus
 
-If the user wants an engagement round, ask for the 5-10 posts as pasted text
-in one message, return one comment each in a single block, and keep a running
-note of who they have already commented on this week in
-`~/.claude/linkedin/log.md`. Commenting on the same three people every day is
-visible and it looks like what it is.
+Will der Nutzer eine Kommentar-Runde, bitte ihn um die 5 bis 10 Posts als
+eingefügten Text in einer Nachricht, gib pro Post einen Kommentar in einem
+gemeinsamen Block zurück und führ in `~/.claude/linkedin/log.md` mit, wen er
+diese Woche schon kommentiert hat. Jeden Tag dieselben drei Leute zu
+kommentieren fällt auf, und es wirkt genau so, wie es ist.
 
-## Never
+## Niemals
 
-Do not auto-post. Do not use a browser tool to publish comments on the user's
-behalf. Automated posting and scraping both violate LinkedIn's User Agreement
-and put the account at risk. This skill writes the comment. The user posts it.
+Nicht automatisch posten. Kein Browser-Tool benutzen, um Kommentare im Namen
+des Nutzers zu veröffentlichen. Automatisches Posten und Auslesen (Scraping)
+verstoßen beide gegen die LinkedIn-Nutzervereinbarung und gefährden den
+Account. Dieser Skill schreibt den Kommentar. Der Nutzer postet ihn.

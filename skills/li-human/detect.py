@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """
-detect.py - a five-check panel that scores how machine-written a draft looks.
+detect.py - fünf Prüfungen, die bewerten, wie sehr ein deutscher Entwurf nach KI aussieht.
+
+Deutsche Fassung von metingms1, nach Jake Schincariols linkedin-agent-skill (MIT).
+Angepasst ans Deutsche: Substantive sind immer groß (zählen nicht als Namen),
+Alltagssprache statt englischer Kurzformen, deutsche Pronomen und Zahlwörter,
+deutsche Anführungszeichen „ “ gelten als menschlich.
 
 What this is:  five local heuristics modelled on the signals public AI
 detectors actually measure - sentence-length variation, concreteness, stock
@@ -33,11 +38,22 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LEX = os.path.join(HERE, "slop.json")
 
 SENT_RE = re.compile(r"[^.!?\n]+[.!?]*")
-WORD_RE = re.compile(r"[A-Za-z']+")
-CONTRACTIONS = re.compile(r"\b\w+'(?:s|t|re|ve|ll|d|m)\b", re.IGNORECASE)
-PRONOUNS = re.compile(r"\b(i|me|my|mine|we|us|our|you|your)\b", re.IGNORECASE)
-NUMBERS = re.compile(r"\b\d[\d,.]*%?\b|\$\d")
-PROPER = re.compile(r"(?<![.!?]\s)(?<!^)\b[A-Z][a-z]{2,}\b", re.MULTILINE)
+WORD_RE = re.compile(r"[A-Za-zÄÖÜäöüß']+")
+# Alltagssprache: so schreibt ein Mensch, eine KI fast nie.
+CONTRACTIONS = re.compile(
+    r"\b\w+'s\b|\b(?:hab|hätt|wär|würd|nen|nem|ner|grad|mal|halt|eben|echt|ehrlich gesagt|"
+    r"klar|okay|ok|naja|tja|krass|bisschen|kurz|ziemlich|irgendwie|eigentlich)\b", re.IGNORECASE)
+PRONOUNS = re.compile(
+    r"\b(ich|mich|mir|mein|meine|meinen|meinem|meiner|meines|wir|uns|unser|unsere|unseren|"
+    r"du|dich|dir|dein|deine|deinen|deinem|deiner|ihr|euch|euer|eure)\b", re.IGNORECASE)
+NUMBERS = re.compile(r"\b\d[\d,.]*\s?(?:%|€|Euro|Uhr|Std|Stunden|Minuten|Tage|Wochen|Monate|Jahre)?|\d\s?€")
+# Im Deutschen ist jedes Substantiv groß. Als Name zählt deshalb nur, was wie
+# eine Marke aussieht: CamelCase (LinkedIn, ChatGPT), Abkürzungen (KI, SAP, CEO)
+# und @-Namen.
+PROPER = re.compile(r"\b[A-ZÄÖÜ][a-zäöüß]+[A-Z][A-Za-z]*\b|\b[A-ZÄÖÜ]{2,6}\b|@\w+")
+NUMBER_WORDS = re.compile(
+    r"\b(?:zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwanzig|dreißig|"
+    r"vierzig|fünfzig|hundert|tausend|millionen?|dutzend)\b", re.IGNORECASE)
 
 
 def clamp(n):
@@ -63,41 +79,44 @@ def check_burstiness(text):
     """Humans vary sentence length hard. Models write even."""
     lens = [len(s.split()) for s in sentences(text)]
     if len(lens) < 4:
-        return 50.0, "too short to judge"
+        return 50.0, "zu kurz zum Bewerten"
     mean = statistics.mean(lens)
     cv = statistics.pstdev(lens) / mean if mean else 0
     score = scale(cv, human=0.70, machine=0.22)
-    return score, f"variation {cv:.2f} across {len(lens)} sentences (want 0.55+)"
+    return score, f"Streuung {cv:.2f} über {len(lens)} Sätze (Ziel 0,55+)"
 
 
 def check_specificity(text):
     """Numbers, names and concrete nouns. Slop is abstract."""
     w = words(text)
     if len(w) < 25:
-        return 50.0, "too short to judge"
+        return 50.0, "zu kurz zum Bewerten"
     per100 = 100 / len(w)
-    hits = len(NUMBERS.findall(text)) + len(set(PROPER.findall(text)))
+    hits = (len(NUMBERS.findall(text)) + len(NUMBER_WORDS.findall(text))
+            + len(set(PROPER.findall(text))))
     density = hits * per100
-    score = scale(density, human=6.0, machine=0.5)
-    return score, f"{hits} concrete markers, {density:.1f} per 100 words (want 4+)"
+    score = scale(density, human=4.5, machine=0.5)
+    return score, f"{hits} konkrete Angaben, {density:.1f} pro 100 Wörter (Ziel 3+)"
 
 
 def check_slop(text, lex):
     """Stock vocabulary density against the lexicon."""
     w = words(text)
     if not w:
-        return 50.0, "empty"
+        return 50.0, "leer"
     hits, found = 0, []
     for entry in lex["words"] + lex["phrases"]:
-        pattern = re.compile(r"\b" + re.escape(entry["find"]).replace(r"\ ", r"\s+") + r"\b",
-                             re.IGNORECASE)
+        core = re.escape(entry["find"]).replace(r"\ ", r"\s+")
+        if entry.get("suffix"):
+            core += r"(?:e|en|er|es|em)?"
+        pattern = re.compile(r"\b" + core + r"\b", re.IGNORECASE)
         n = len(pattern.findall(text))
         if n:
             hits += n
             found.append(entry["find"])
     density = hits * 100 / len(w)
     score = scale(density, human=0.0, machine=4.0)
-    detail = f"{hits} stock terms, {density:.1f} per 100 words"
+    detail = f"{hits} Floskeln, {density:.1f} pro 100 Wörter"
     if found:
         detail += " (" + ", ".join(sorted(found)[:4]) + (", ..." if len(found) > 4 else "") + ")"
     return score, detail
@@ -107,14 +126,16 @@ def check_fingerprint(text):
     """Characters a phone keyboard does not produce."""
     invisible = sum(1 for c in text if unicodedata.category(c) == "Cf")
     em = text.count("—")
-    curly = sum(text.count(c) for c in "‘’“”")
+    # „ und “ sind deutsche Anführungszeichen und damit menschlich.
+    curly = sum(text.count(c) for c in "‘”")
+    em += len(re.findall(r" – ", text))   # KI-typischer Gedankenstrich im Deutschen
     ellip = text.count("…")
     nbsp = sum(text.count(c) for c in "   ")
     total = invisible * 4 + em * 2 + curly + ellip + nbsp
     per1k = total * 1000 / max(len(text), 1)
     score = scale(per1k, human=0.0, machine=12.0)
-    detail = (f"{invisible} invisible, {em} em dash, {curly} curly quote, "
-              f"{ellip} ellipsis, {nbsp} hard space")
+    detail = (f"{invisible} unsichtbar, {em} Gedankenstrich, {curly} engl. Anführungszeichen, "
+              f"{ellip} Auslassungszeichen, {nbsp} geschützte Leerzeichen")
     return score, detail
 
 
@@ -122,7 +143,7 @@ def check_voice(text, lex):
     """Contractions, person, and the shapes models default to."""
     w = words(text)
     if len(w) < 25:
-        return 50.0, "too short to judge"
+        return 50.0, "zu kurz zum Bewerten"
     per100 = 100 / len(w)
     contractions = len(CONTRACTIONS.findall(text)) * per100
     person = len(PRONOUNS.findall(text)) * per100
@@ -144,28 +165,28 @@ def check_voice(text, lex):
     if uniform:
         score -= 12
         names.append("uniform-bullets")
-    detail = (f"{contractions:.1f} contractions, {person:.1f} personal pronouns "
-              f"per 100 words, {tells} structural tell(s)")
+    detail = (f"{contractions:.1f} Alltagswörter, {person:.1f} ich/du/wir "
+              f"pro 100 Wörter, {tells} KI-Satzmuster")
     if names:
         detail += " [" + ", ".join(names[:4]) + "]"
     return clamp(score), detail
 
 
-CHECKS = ["BURSTINESS", "SPECIFICITY", "SLOP DENSITY", "FINGERPRINT", "VOICE"]
+CHECKS = ["SATZRHYTHMUS", "KONKRETHEIT", "FLOSKELN", "FINGERABDRUCK", "STIMME"]
 
 
 def run(text, lex):
     results = {}
-    results["BURSTINESS"] = check_burstiness(text)
-    results["SPECIFICITY"] = check_specificity(text)
-    results["SLOP DENSITY"] = check_slop(text, lex)
-    results["FINGERPRINT"] = check_fingerprint(text)
-    results["VOICE"] = check_voice(text, lex)
+    results["SATZRHYTHMUS"] = check_burstiness(text)
+    results["KONKRETHEIT"] = check_specificity(text)
+    results["FLOSKELN"] = check_slop(text, lex)
+    results["FINGERABDRUCK"] = check_fingerprint(text)
+    results["STIMME"] = check_voice(text, lex)
     scores = [results[c][0] for c in CHECKS]
     # The weakest check drags the verdict: a detector only needs one signal.
     overall = statistics.mean(scores) * 0.6 + min(scores) * 0.4
-    verdict = "PASS" if overall >= 70 and min(scores) >= 55 else (
-        "REVIEW" if overall >= 50 else "FLAGGED")
+    verdict = "BESTANDEN" if overall >= 70 and min(scores) >= 55 else (
+        "PRÜFEN" if overall >= 50 else "VERDÄCHTIG")
     return results, overall, verdict
 
 
@@ -175,23 +196,23 @@ def bar(score, width=24):
 
 
 def render(results, overall, verdict, label=None, out=sys.stdout):
-    title = "AI DETECTION PANEL" + (f"  -  {label}" if label else "")
+    title = "KI-ERKENNUNG (5 PRÜFUNGEN)" + (f"  -  {label}" if label else "")
     print("\n" + title, file=out)
     print("=" * max(len(title), 62), file=out)
     for name in CHECKS:
         score, detail = results[name]
-        print(f"  {name:<13} {bar(score)} {score:5.1f}", file=out)
-        print(f"  {'':<13} {detail}", file=out)
+        print(f"  {name:<14} {bar(score)} {score:5.1f}", file=out)
+        print(f"  {'':<14} {detail}", file=out)
     print("-" * 62, file=out)
-    print(f"  {'HUMAN SCORE':<13} {bar(overall)} {overall:5.1f}   {verdict}", file=out)
-    if verdict != "PASS":
+    print(f"  {'MENSCH-WERT':<14} {bar(overall)} {overall:5.1f}   {verdict}", file=out)
+    if verdict != "BESTANDEN":
         weakest = min(CHECKS, key=lambda c: results[c][0])
-        print(f"\n  Weakest signal: {weakest}. Fix that first.", file=out)
+        print(f"\n  Schwächster Wert: {weakest}. Den zuerst verbessern.", file=out)
     print("", file=out)
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Score how machine-written a draft looks.")
+    ap = argparse.ArgumentParser(description="Bewertet, wie sehr ein Entwurf nach KI aussieht.")
     ap.add_argument("input", nargs="?", default="-", help="file, or - for stdin")
     ap.add_argument("compare", nargs="?", help="second file, to show before/after")
     ap.add_argument("--json", action="store_true")
@@ -216,7 +237,7 @@ def main():
         })
 
     if args.json:
-        print(json.dumps(payload if args.compare else payload[0], indent=2))
+        print(json.dumps(payload if args.compare else payload[0], indent=2, ensure_ascii=False))
         return
 
     for (name, text), p in zip(targets, payload):
@@ -228,7 +249,7 @@ def main():
         print(f"  {a['human_score']:.1f} {a['verdict']}  ->  "
               f"{b['human_score']:.1f} {b['verdict']}   ({delta:+.1f})\n")
 
-    sys.exit(0 if payload[-1]["verdict"] == "PASS" else 1)
+    sys.exit(0 if payload[-1]["verdict"] == "BESTANDEN" else 1)
 
 
 if __name__ == "__main__":

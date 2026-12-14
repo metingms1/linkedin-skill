@@ -1,78 +1,96 @@
 ---
 name: li-reply
 description: >-
-  Handle the replies under the user's own LinkedIn posts - draft answers to
-  every comment, sorted by which ones are worth answering. Use when the user
-  pastes the comments on their post, says "reply to these", "handle my
-  comments", "someone said X on my post", or is dealing with a critic or a
-  lead in the comments.
+  Kümmert sich um die Kommentare unter den eigenen LinkedIn-Posts des
+  Nutzers: schreibt Antworten auf jeden Kommentar, sortiert danach, welche
+  sich lohnen. Nutzen, wenn der Nutzer die Kommentare unter seinem Post
+  einfügt, „antworte auf die Kommentare“, „Antworten auf Kommentare
+  schreiben“, „jemand hat X unter meinen Post geschrieben“ sagt oder mit
+  einem Kritiker oder einem möglichen Kunden in den Kommentaren zu tun hat.
+  Auch bei: "reply to these", "handle my comments", "someone said X on my
+  post".
 ---
 
 # li-reply
 
-The reply thread under your own post is where reach is actually decided. Every
-reply is a second engagement event on the post, and the first hour of replies
-does most of the work. But the value is not equal across comments, so this
-skill sorts before it writes.
+Die Kommentarspalte unter dem eigenen Post ist der Ort, an dem die Reichweite
+wirklich entschieden wird. Jede Antwort ist eine weitere Interaktion mit dem
+Post, und die Antworten in der ersten Stunde leisten die meiste Arbeit. Aber
+nicht jeder Kommentar ist gleich viel wert, deshalb sortiert dieser Skill,
+bevor er schreibt.
 
-## Input
+## Sprache
 
-The user pastes the comments, ideally with names and roles. Screenshots are
-fine. Do not scrape the thread with a browser tool.
+- Antworte in der Sprache des jeweiligen Kommentars. Ist er deutsch, auf
+  Deutsch. Sonst gilt `~/.claude/linkedin/voice.md`.
+- Du oder Sie: Übernimm die Anrede, die die kommentierende Person benutzt.
+  Ist sie nicht erkennbar, gilt die `voice.md`.
+- Deutsche Anführungszeichen „so“, keine langen Gedankenstriche.
 
-## Triage first
+## Eingabe
 
-Sort every comment into one of five buckets and say the count out loud:
+Der Nutzer fügt die Kommentare ein, am besten mit Namen und Rollen.
+Screenshots gehen auch. Lies die Kommentarspalte nicht per Browser-Tool aus.
 
-| bucket | what it is | what it gets |
+## Erst sortieren
+
+Ordne jeden Kommentar einer von fünf Gruppen zu und nenn die Anzahl:
+
+| Gruppe | was es ist | was es bekommt |
 | --- | --- | --- |
-| **LEAD** | someone describing the problem you solve | a real answer + a soft open door |
-| **SUBSTANCE** | adds data, disagrees, extends | the longest reply on the thread |
-| **PEER** | a name worth being seen next to | a reply that gives them something |
-| **SUPPORT** | "great post", 🔥, a tag | a like, and a 3-8 word reply at most |
-| **NOISE** | pitch, spam, bad faith | nothing, or one line and out |
+| **LEAD** | jemand beschreibt das Problem, das du löst | eine echte Antwort + eine offene Tür |
+| **SUBSTANZ** | bringt Daten, widerspricht, denkt weiter | die längste Antwort in der Spalte |
+| **KOLLEGE** | ein Name, neben dem du gern gesehen wirst | eine Antwort, die der Person etwas gibt |
+| **ZUSPRUCH** | „toller Beitrag“, 🔥, eine Markierung | ein Like und höchstens 3 bis 8 Wörter |
+| **RAUSCHEN** | Pitch, Spam, Provokation ohne Interesse am Gespräch | nichts, oder eine Zeile und fertig |
 
-Then write in that order, and stop writing when the value stops.
+Dann schreib in genau dieser Reihenfolge, und hör auf, wenn der Nutzen
+aufhört.
 
-## How to reply
+## Wie du antwortest
 
-- **Answer the actual question.** If someone asks how, tell them how, in the
-  reply. Do not send them to a DM to hear the answer they could have had.
-- **Use their name once**, at the start, and never with an exclamation mark.
-- **Match their length.** A two-line comment does not get a six-line reply.
-- **To a critic:** concede the true part first, in their words, then hold the
-  line on the part you believe. Never delete, never get defensive, never reply
-  twice on the same thread.
-- **To a lead:** answer fully in public. The open door is one sentence at the
-  end, and it is an offer of help, not a pitch. Public value is what makes the
-  next person DM you.
-- **To a pitch in your comments:** ignore it. Replying gives it reach.
+- **Beantworte die eigentliche Frage.** Fragt jemand, wie, sag es ihm in der
+  Antwort. Schick ihn nicht in eine Nachricht, um eine Antwort zu bekommen,
+  die er auch hier haben könnte.
+- **Den Namen einmal benutzen**, am Anfang, und nie mit Ausrufezeichen.
+- **Die Länge spiegeln.** Ein Kommentar mit zwei Zeilen bekommt keine Antwort
+  mit sechs.
+- **An Kritiker:** Gib zuerst den wahren Teil zu, in ihren Worten, und bleib
+  dann bei dem Teil, von dem du überzeugt bist. Nie löschen, nie in die
+  Defensive gehen, nie zweimal im selben Strang antworten.
+- **An mögliche Kunden:** vollständig und öffentlich antworten. Die offene Tür
+  ist ein Satz am Ende, und sie ist ein Hilfsangebot, kein Verkauf.
+  Öffentlicher Nutzen bringt die nächste Person dazu, dir zu schreiben.
+- **An einen Pitch in deinen Kommentaren:** ignorieren. Eine Antwort gibt ihm
+  Reichweite.
 
-## Output
+## Ausgabe
 
-One block, grouped by bucket, each reply copy-ready and already humanized:
+Ein Block, nach Gruppen sortiert, jede Antwort fertig zum Kopieren und schon
+durch `/li-human` gelaufen. Namen und Inhalte im Beispiel sind erfunden.
 
 ```
-REPLIES  ·  17 comments  ·  1 LEAD, 3 SUBSTANCE, 4 PEER, 8 SUPPORT, 1 NOISE
+ANTWORTEN  ·  17 Kommentare  ·  1 LEAD, 3 SUBSTANZ, 4 KOLLEGE, 8 ZUSPRUCH, 1 RAUSCHEN
 
 LEAD
-@Sarah Chen - "we have the same problem with proposals"
-> The part that fixed it for us was pulling the pricing table out of the doc
-> entirely and sending it as its own page. Cut a whole review round. Happy to
-> send you the template if it is useful.
+@Sabine Krüger: „Wir haben genau dasselbe Problem mit Angeboten“
+> Sabine, geholfen hat bei uns, die Preistabelle ganz aus dem Dokument zu
+> nehmen und als eigene Seite zu schicken. Das hat eine komplette
+> Abstimmungsrunde gespart. Wenn es dir hilft, schick ich dir gern die Vorlage.
 
-SUBSTANCE
-@Marcus Webb - disagrees on cadence
-> Fair, and 4x a week only worked because I had 8 months of posts behind it.
-> From a standing start I would do what you said.
+SUBSTANZ
+@Markus Weber: widerspricht beim Posting-Rhythmus
+> Markus, berechtigter Punkt. 4-mal die Woche hat bei mir nur funktioniert,
+> weil schon 8 Monate Posts dahinterstanden. Bei null würde ich es so machen,
+> wie du sagst.
 
-SUPPORT  (like these, reply to the first three)
-@... "This is great" -> Thanks Dan.
+ZUSPRUCH  (alle liken, den ersten drei antworten)
+@... „Starker Beitrag“ -> Danke dir, Daniel.
 ...
 
-NOISE  (1)
-Skipped: an agency pitch. Replying gives it reach.
+RAUSCHEN  (1)
+Übersprungen: ein Agentur-Pitch. Eine Antwort gibt ihm Reichweite.
 ```
 
-Then the gate: **nothing is posted until the user says yes.** They paste the
-replies themselves.
+Dann die Schranke: **Nichts wird gepostet, bevor der Nutzer ja sagt.** Er
+fügt die Antworten selbst ein.

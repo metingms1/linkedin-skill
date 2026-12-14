@@ -1,105 +1,120 @@
 ---
 name: li-post
 description: >-
-  Write a LinkedIn post from a raw idea using 21 proven hook formulas, in the
-  user's own voice, humanized so it does not read as AI. Use whenever the user
-  wants a LinkedIn post, a hook, a draft for the feed, "post about X", "turn
-  this into a LinkedIn post", or asks for hook options. Produces three hook
-  options, one full draft, and a copy-ready block that is never published
-  without an explicit yes.
+  Schreibt aus einer rohen Idee einen LinkedIn-Post mit 21 erprobten
+  Hook-Formeln, in der eigenen Stimme des Nutzers und so überarbeitet, dass er
+  nicht nach KI klingt. Nutzen, wenn der Nutzer einen LinkedIn-Post schreiben
+  will, einen Beitrag für LinkedIn, einen Hook oder Einstieg braucht, „Post
+  über X“ oder „mach daraus einen LinkedIn-Post“ sagt oder Hook-Varianten
+  will. Auch bei: LinkedIn post, write a post, "turn this into a LinkedIn
+  post", hook options. Liefert drei Hooks, einen fertigen Entwurf und einen
+  Block zum Kopieren, der nie ohne ausdrückliches Ja veröffentlicht wird.
 ---
 
 # li-post
 
-Turns one raw idea into a LinkedIn post that sounds like the person who
-posted it.
+Macht aus einer rohen Idee einen LinkedIn-Post, der klingt wie die Person, die
+ihn postet.
 
-## Before you write
+## Sprache
 
-1. Read `~/.claude/linkedin/voice.md` if it exists. That file is the user's
-   voice profile: how they talk, what they never say, who they are talking to.
-   If it does not exist, ask for **three of their own past posts**, infer the
-   voice from those, and write the file. Do not skip this and do not invent a
-   voice. A post in the wrong voice is worse than no post.
-2. Read `hooks.json` in this folder. All 21 formulas, with templates, filled
-   examples, what each is for, and how each one usually gets ruined.
-3. If the idea is thin - "post about AI" - do not pad it. Ask one batched
-   question: what happened, to whom, and what did it cost or return. A post
-   needs one specific true thing. Get it before writing.
+- Schreib auf Deutsch, außer in `~/.claude/linkedin/voice.md` steht eine
+  andere Sprache.
+- Du oder Sie kommt aus der `voice.md`. Steht dort nichts, frag einmal nach.
+- Deutsche Anführungszeichen „so“, Zahlen im deutschen Format (1.140 Zeichen,
+  4.200 €), keine langen Gedankenstriche.
 
-## The shape
+## Bevor du schreibst
 
-LinkedIn rewards dwell time, saves and comments, in that order. So:
+1. Lies `~/.claude/linkedin/voice.md`, falls es die Datei gibt. Sie ist das
+   Stimmprofil des Nutzers: wie er redet, was er nie sagen würde, für wen er
+   schreibt. Gibt es sie nicht, bitte um **drei eigene frühere Posts**, leite
+   die Stimme daraus ab und schreib die Datei. Überspring das nicht und erfinde
+   keine Stimme. Ein Post in der falschen Stimme ist schlechter als gar keiner.
+2. Lies `hooks.json` in diesem Ordner. Alle 21 Formeln, mit Vorlagen,
+   ausgefüllten Beispielen, wofür jede taugt und woran jede meistens scheitert.
+3. Ist die Idee dünn, etwa „Post über KI“, dann füll sie nicht mit Luft auf.
+   Stell eine gebündelte Frage: Was ist passiert, wem, und was hat es gekostet
+   oder gebracht? Ein Post braucht eine konkrete, wahre Sache. Hol sie dir,
+   bevor du schreibst.
 
-```
-Line 1     the hook. Alone. It has to survive truncation at ~140 chars mobile.
-Line 2     the payoff of line 1, not setup for line 3.
-Body       short paragraphs, 1-3 lines each, blank line between every one.
-           No wall. The white space is the format.
-The turn   one line that reframes what came before.
-Close      one specific question, or one instruction. Never both.
-```
+## Der Aufbau
 
-Length: 900-1,300 characters is the working range for a text post. Under 400
-reads as a thought, not a post. Over 2,000 needs to earn every line, and the
-"see more" tap has to be paid for by line 2.
-
-## The loop
-
-**1. Pick three hooks, not one.** Run the idea through `hooks.json` and choose
-the three formulas that genuinely fit it. Different formulas, not three
-variations of one. Show them as three numbered lines and say which you would
-ship and why, in one sentence.
-
-**2. Draft the full post** on the strongest hook.
-
-**3. Humanize it.** Run the draft through `/li-human` before showing it. Every
-post from this skill ships humanized. That is not an optional extra step, it
-is the reason the draft is worth reading.
-
-**4. Print the block.** Copy-ready, in a fenced block, exactly as it should be
-pasted. Then, underneath:
+LinkedIn belohnt Verweildauer, Speichern und Kommentare, in dieser
+Reihenfolge. Deshalb:
 
 ```
-POST READY
-hook:      #17 Time Anchor
-length:    1,140 characters
-humanizer: 6 artefacts stripped, human score 84 PASS
-post at:   Tuesday 8:15am ET (from your plan)
-
-Reply "yes" to log it, or tell me what to change.
+Zeile 1    der Hook. Allein. Muss die Kürzung bei ca. 140 Zeichen am Handy überleben.
+Zeile 2    die Auflösung von Zeile 1, kein Anlauf für Zeile 3.
+Hauptteil  kurze Absätze mit 1 bis 3 Zeilen, zwischen allen eine Leerzeile.
+           Keine Textwand. Der Weißraum ist das Format.
+Die Wende  eine Zeile, die alles davor neu einordnet.
+Schluss    eine konkrete Frage oder eine Aufforderung. Nie beides.
 ```
 
-**5. Never publish.** This skill produces text. The user posts it. On "yes",
-append the post to `~/.claude/linkedin/log.md` with the date, the hook used
-and the first line, so `/li-audit` has a history to work from later.
+Länge: 900 bis 1.300 Zeichen sind der Arbeitsbereich für einen Textpost. Unter
+400 liest sich wie ein Gedanke, nicht wie ein Post. Über 2.000 muss sich jede
+Zeile verdienen, und Zeile 2 muss den Tipp auf „mehr anzeigen“ wert sein.
 
-## Rules that make the difference
+## Der Ablauf
 
-- **One idea per post.** If the draft has two, you have two posts. Say so.
-- **Numbers over adjectives.** "$4,200" beats "a lot". If the user has not
-  given you a number, ask for one rather than writing around the hole.
-- **No engagement bait.** "Thoughts?" and "Agree?" are dead. The closing
-  question has to be one only this post could ask.
-- **Three hashtags maximum**, at the bottom, and only if they are real
-  categories someone follows.
-- **No links in the post body.** LinkedIn suppresses posts with outbound
-  links. Put the link in the first comment and say so in the receipt.
-- **Never fabricate.** No invented metrics, clients, revenue figures or
-  outcomes under the user's name, even as a placeholder. If a number is
-  needed and unknown, leave `{{your number}}` in the draft and flag it.
+**1. Wähl drei Hooks, nicht einen.** Lass die Idee durch `hooks.json` laufen
+und nimm die drei Formeln, die wirklich passen. Drei verschiedene Formeln,
+nicht drei Varianten derselben. Zeig sie als drei nummerierte Zeilen und sag in
+einem Satz, welchen du nehmen würdest und warum.
 
-## Example
+**2. Schreib den ganzen Post** mit dem stärksten Hook.
+
+**3. Mach ihn menschlich.** Schick den Entwurf durch `/li-human`, bevor du ihn
+zeigst. Jeder Post aus diesem Skill geht so raus. Das ist kein optionaler
+Zusatzschritt, sondern der Grund, warum sich der Entwurf überhaupt lohnt.
+
+**4. Gib den Block aus.** Fertig zum Kopieren, in einem Codeblock, genau so,
+wie er eingefügt werden soll. Darunter:
 
 ```
-/li-post we built an internal tool that cut proposal time from 5 hours to 20 min
+POST FERTIG
+Hook:      #17 Zeitanker
+Länge:     1.140 Zeichen
+Humanizer: 6 KI-Spuren entfernt, Mensch-Wert 84 BESTANDEN
+Posten am: Dienstag, 8:15 Uhr (aus deinem Plan)
+
+Antworte „ja“, dann trage ich ihn ins Log ein. Oder sag mir, was ich ändern soll.
+```
+
+**5. Veröffentliche nie.** Dieser Skill liefert Text. Der Nutzer postet ihn
+selbst. Bei „ja“ hängst du den Post an `~/.claude/linkedin/log.md` an, mit
+Datum, verwendetem Hook und erster Zeile, damit `/li-audit` später einen
+Verlauf hat.
+
+## Regeln, die den Unterschied machen
+
+- **Ein Gedanke pro Post.** Hat der Entwurf zwei, hast du zwei Posts. Sag das.
+- **Zahlen statt Adjektive.** „4.200 €“ schlägt „eine Menge“. Hat der Nutzer
+  keine Zahl genannt, frag danach, statt um die Lücke herumzuschreiben.
+- **Kein Engagement-Köder.** „Was meint ihr?“ und „Seht ihr das auch so?“ sind
+  tot. Die Schlussfrage muss eine sein, die nur dieser Post stellen kann.
+- **Höchstens drei Hashtags**, ganz unten, und nur echte Themen, denen jemand
+  folgt.
+- **Keine Links im Post.** LinkedIn drosselt Posts mit externen Links. Pack den
+  Link in den ersten Kommentar und sag das in der Zusammenfassung.
+- **Nie etwas erfinden.** Keine ausgedachten Kennzahlen, Kunden, Umsätze oder
+  Ergebnisse unter dem Namen des Nutzers, auch nicht als Platzhalter. Fehlt
+  eine Zahl, bleibt `{{deine Zahl}}` im Entwurf stehen und du weist darauf hin.
+
+## Beispiel
+
+Die Zahlen hier sind nur zur Veranschaulichung.
+
+```
+/li-post wir haben ein internes Tool gebaut, das die Angebotserstellung von 5 Stunden auf 20 Minuten verkürzt hat
 ```
 
 ```
 HOOKS
-1. #17 Time Anchor    Writing a proposal used to take me 5 hours. It now takes 20 minutes.
-2. #12 Comparison     A $12,000 proposal writer vs a weekend and a template. The weekend won.
-3. #3  Mistake        For two years I charged clients for hours I was wasting on formatting.
+1. #17 Zeitanker          Für ein Angebot habe ich früher 5 Stunden gebraucht. Heute sind es 20 Minuten.
+2. #12 Der Vergleich      Eine Angebotssoftware für 12.000 € im Jahr gegen ein Wochenende und eine Vorlage. Das Wochenende hat gewonnen.
+3. #3  Fehler-Geständnis  Zwei Jahre lang habe ich Kunden Stunden berechnet, die ich mit Formatieren verschwendet habe.
 
-Shipping #17: the ratio is believable and the number is yours.
+Ich nehme #17: Das Verhältnis ist glaubwürdig und die Zahl gehört dir.
 ```

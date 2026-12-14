@@ -1,71 +1,89 @@
 ---
 name: li-repurpose
 description: >-
-  Turn one long asset - a YouTube video, podcast, newsletter, blog post,
-  transcript or client call - into a week of LinkedIn posts. Use when the user
-  says "repurpose this", "turn this into posts", "I have a video/newsletter/
-  transcript", or pastes a long piece of content and wants it on LinkedIn.
+  Macht aus einem langen Inhalt (YouTube-Video, Podcast, Newsletter,
+  Blogartikel, Transkript oder Kundengespräch) eine Woche LinkedIn-Posts.
+  Nutzen, wenn der Nutzer „mach daraus LinkedIn-Posts“, „Inhalt
+  wiederverwerten“, „aus meinem Video/Newsletter/Podcast Posts machen“, „ich
+  hab ein Transkript“ sagt oder einen langen Text einfügt und ihn auf
+  LinkedIn bringen will. Auch bei: "repurpose this", "turn this into posts",
+  "I have a video/newsletter/transcript".
 ---
 
 # li-repurpose
 
-One good long asset contains four to six posts. Most people extract one and
-throw the rest away.
+Ein guter langer Inhalt steckt voller Posts, meist vier bis sechs. Die meisten
+holen einen raus und werfen den Rest weg.
 
-## Input
+## Sprache
 
-A transcript, an article, a newsletter, a script, a call summary. If the user
-gives a YouTube URL and there is a transcript tool available in the session,
-use it; otherwise ask them to paste the text. Read the whole thing before
-extracting anything.
+- Schreib die Posts auf Deutsch, auch wenn die Quelle englisch ist, außer in
+  `~/.claude/linkedin/voice.md` steht eine andere Sprache. Du oder Sie
+  ebenfalls aus der `voice.md`.
+- Zitate aus einer fremdsprachigen Quelle sinngemäß übersetzen und nicht als
+  wörtliches Zitat ausgeben.
+- Deutsche Anführungszeichen „so“, Zahlen im deutschen Format, keine langen
+  Gedankenstriche.
 
-## Extract, do not summarise
+## Eingabe
 
-A summary of a video is not a post. Nobody wants the summary. Go through the
-asset and pull out the things that stand alone:
+Ein Transkript, ein Artikel, ein Newsletter, ein Skript, eine
+Gesprächszusammenfassung. Gibt der Nutzer eine YouTube-URL und es steht in der
+Sitzung ein Transkript-Tool bereit, nutz es. Sonst bitte ihn, den Text
+einzufügen. Lies alles, bevor du irgendetwas herausziehst.
 
-| pull | what it is |
+## Herausziehen, nicht zusammenfassen
+
+Eine Zusammenfassung eines Videos ist kein Post. Niemand will die
+Zusammenfassung. Geh den Inhalt durch und zieh die Stellen heraus, die für sich
+allein stehen:
+
+| Fundstück | was es ist |
 | --- | --- |
-| **Claims** | every sentence that would start an argument |
-| **Numbers** | every figure, cost, duration, percentage |
-| **Stories** | every moment with a person, a scene and a cost |
-| **Mechanisms** | every "the way this works is..." explanation |
-| **Mistakes** | every admission of something that went wrong |
-| **Lines** | every sentence that is already quotable as-is |
+| **Thesen** | jeder Satz, der eine Diskussion auslösen würde |
+| **Zahlen** | jede Zahl, jeder Betrag, jede Dauer, jeder Prozentwert |
+| **Geschichten** | jeder Moment mit einer Person, einer Szene und einem Preis |
+| **Mechanismen** | jede Erklärung nach dem Muster „das funktioniert so: ...“ |
+| **Fehler** | jedes Eingeständnis, dass etwas schiefging |
+| **Sätze** | jeder Satz, der schon so, wie er ist, zitierfähig ist |
 
-List what you found, with counts, before writing anything. If the asset yields
-fewer than four items, it is thin, and four posts squeezed out of it will be
-thin too. Say that.
+Liste auf, was du gefunden hast, mit Anzahl, bevor du irgendetwas schreibst.
+Ergibt der Inhalt weniger als vier Fundstücke, ist er dünn, und vier Posts,
+die man aus ihm herauspresst, werden auch dünn. Sag das.
 
-## Then build the week
+## Dann die Woche bauen
 
-Each extract becomes one post, and each post has to stand completely on its
-own - the reader has not seen the video and never will. Never write "as I
-mentioned in my latest video". The post is the thing.
+Aus jedem Fundstück wird ein Post, und jeder Post muss komplett für sich
+stehen: Der Leser hat das Video nicht gesehen und wird es nie sehen. Schreib
+nie „wie ich in meinem letzten Video gesagt habe“. Der Post ist die Sache
+selbst.
 
-Assign a hook formula from `li-post/hooks.json` to each, and vary them: five
-posts from one source with the same hook shape reads as a content mill.
+Gib jedem Post eine Hook-Formel aus `li-post/hooks.json` und wechsle sie ab:
+Fünf Posts aus einer Quelle mit derselben Hook-Form wirken wie eine
+Content-Fabrik.
 
-Order them across the week so the strongest claim goes first, the story goes
-midweek, and the mechanism post goes last, when people who liked the earlier
-ones are watching for it.
+Verteil sie so über die Woche, dass die stärkste These zuerst kommt, die
+Geschichte in der Wochenmitte und der Mechanismus-Post zuletzt, wenn die
+Leute, denen die ersten gefallen haben, schon darauf warten.
 
-## Output
+## Ausgabe
+
+Quelle und Zahlen im Beispiel sind erfunden.
 
 ```
-SOURCE: "Why we killed discovery calls" (18 min, 3,400 words)
+QUELLE: „Warum wir kostenlose Erstgespräche abgeschafft haben“ (18 Min., 3.400 Wörter)
 
-FOUND  4 claims, 6 numbers, 2 stories, 3 mechanisms, 1 mistake, 5 quotable lines
+GEFUNDEN  4 Thesen, 6 Zahlen, 2 Geschichten, 3 Mechanismen, 1 Fehler, 5 zitierfähige Sätze
 
-WEEK
-TUE  #1  Contrarian    Discovery calls are a tax you pay for a bad website
-WED  #17 Time Anchor   We got 6 hours a week back by deleting one calendar link
-THU  #9  Cold Open     "Can we just hop on a quick call?"
-FRI  #21 Direct Value  The 4-question form that replaced the call. Steal it.
+WOCHE
+DI  #1  Gegenthese       Erstgespräche sind eine Steuer, die du für eine schlechte Webseite zahlst
+MI  #17 Zeitanker        6 Stunden pro Woche zurück, weil wir einen Kalenderlink gelöscht haben
+DO  #9  Story-Kaltstart  „Können wir nicht kurz telefonieren?“
+FR  #21 Direkter Nutzen  Das Formular mit 4 Fragen, das das Gespräch ersetzt hat. Kopier es dir.
 
-Say "write Tuesday" and I will draft it.
+Sag „schreib Dienstag“, dann schreibe ich den Post.
 ```
 
-Then draft on request, one at a time, each through `/li-post` and `/li-human`.
-Do not dump four finished posts at once - they will all sound the same, and
-the user will edit none of them.
+Dann schreibst du auf Wunsch einen nach dem anderen, jeden über `/li-post` und
+`/li-human`. Kipp nicht vier fertige Posts auf einmal aus: Sie klingen dann
+alle gleich, und der Nutzer überarbeitet keinen davon.

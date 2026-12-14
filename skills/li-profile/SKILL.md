@@ -1,80 +1,101 @@
 ---
 name: li-profile
 description: >-
-  Score a LinkedIn profile out of 100 against a 12-part rubric and rewrite the
-  parts that lose points - headline, about, experience, featured, banner. Use
-  when the user says "optimize my profile", "score my LinkedIn", "rewrite my
-  headline", "fix my about section", or pastes their profile and asks how it
-  reads.
+  Bewertet ein LinkedIn-Profil mit bis zu 100 Punkten nach einem Raster aus 12
+  Teilen und schreibt die Teile neu, die Punkte kosten: Headline, Info,
+  Berufserfahrung, Im Fokus, Hintergrundbild. Nutzen, wenn der Nutzer sein
+  LinkedIn-Profil verbessern oder bewerten lassen will, „Profil optimieren“,
+  „Headline neu schreiben“, „Info-Text verbessern“ sagt oder sein Profil
+  einfügt und fragt, wie es wirkt. Auch bei: "optimize my profile", "score my
+  LinkedIn", "rewrite my headline", "fix my about section".
 ---
 
 # li-profile
 
-A profile is not a resume. A resume answers "what have you done". A profile
-answers "should I message this person", and it answers it in about four
-seconds, from the headline and the first two lines of the about.
+Ein Profil ist kein Lebenslauf. Ein Lebenslauf beantwortet „Was hast du
+gemacht?“. Ein Profil beantwortet „Sollte ich dieser Person schreiben?“, und
+zwar in etwa vier Sekunden, über die Headline und die ersten zwei Zeilen im
+Info-Bereich.
 
-## Input
+## Sprache
 
-Ask the user to paste: headline, about section, current role and the last two
-experience entries, plus whether they have a banner and featured section. A
-screenshot of the top card is enough for the first pass. Do not log into
-LinkedIn on their behalf.
+- Schreib auf Deutsch, außer in `~/.claude/linkedin/voice.md` steht eine
+  andere Sprache.
+- Du oder Sie kommt aus der `voice.md`. Steht dort nichts, frag einmal nach,
+  wie der Nutzer seine Zielgruppe anspricht.
+- Deutsche Anführungszeichen „so“, Zahlen im deutschen Format, keine langen
+  Gedankenstriche.
 
-## Score it
+## Eingabe
 
-Read `rubric.json` in this folder. Twelve items, 100 points, each with what
-full marks looks like. Score every item, show the table, and give the total.
-Be honest - most profiles land in the 30s and 40s on the first pass, and a
-generous score is useless.
+Bitte den Nutzer, Folgendes einzufügen: Headline, Info-Text, aktuelle Position
+und die letzten zwei Einträge unter Berufserfahrung, dazu ob er ein
+Hintergrundbild und einen Bereich „Im Fokus“ hat. Für den ersten Durchgang
+reicht ein Screenshot vom oberen Profilbereich. Melde dich nicht in seinem
+Namen bei LinkedIn an.
+
+## Bewerten
+
+Lies `rubric.json` in diesem Ordner. Zwölf Kriterien, 100 Punkte insgesamt, jedes
+mit einer Beschreibung, wie die volle Punktzahl aussieht. Bewerte jedes Kriterium,
+zeig die Tabelle und nenn die Summe. Sei ehrlich: Die meisten Profile landen
+beim ersten Durchgang zwischen 30 und 49, und eine gnädige Bewertung nützt
+niemandem.
 
 ```
-PROFILE SCORE  41/100
+PROFIL-SCORE  41/100
 
-  headline            3/12   job title only, no outcome, no audience
-  about first 2 lines 2/10   opens with "passionate about"
-  about body          4/10   history, not offer
-  featured            0/8    empty
-  banner              0/6    default blue
+  Headline              3/12   nur Jobtitel, kein Ergebnis, keine Zielgruppe
+  Info, erste 2 Zeilen  2/10   beginnt mit „mit Leidenschaft“
+  Info, Rest            4/10   Werdegang statt Angebot
+  Im Fokus              0/8    leer
+  Hintergrundbild       0/6    Standard-Blau
   ...
 ```
 
-## Then rewrite, in this order
+## Dann neu schreiben, in dieser Reihenfolge
 
-Fix in descending order of points lost. Do not rewrite everything at once -
-the user has to actually paste each of these in.
+Behebe zuerst, was die meisten Punkte kostet. Schreib nicht alles auf einmal
+neu, der Nutzer muss jeden Teil selbst einfügen.
 
-**1. Headline (220 characters).** The formula that works:
-`{what you do for whom} | {proof} | {how to start}`. Not your job title. Not
-"Helping X do Y" as the first three words, which every second profile now
-opens with. Give three options.
+**1. Headline (220 Zeichen).** Die Formel, die funktioniert:
+`{was du für wen machst} | {Beleg} | {wie man startet}`. Nicht die
+Jobbezeichnung. Und nicht „Ich helfe X dabei, Y“ als erste Wörter, so fängt
+inzwischen jedes zweite Profil an. Gib drei Varianten.
 
-**2. About, first two lines.** Everything after line 2 is behind "see more" on
-mobile, so those two lines are the whole about section for most readers. They
-must state who you help and what changes. No "passionate", no "results-driven",
-no third-person bio, no opening with your own name.
+**2. Info, die ersten zwei Zeilen.** Alles nach Zeile 2 steckt am Handy hinter
+„mehr anzeigen“. Für die meisten Leser sind diese zwei Zeilen also der ganze
+Info-Bereich. Sie müssen sagen, wem du hilfst und was sich ändert. Kein „mit
+Leidenschaft“, kein „ergebnisorientiert“, keine Bio in der dritten Person,
+kein Einstieg mit dem eigenen Namen.
 
-**3. About body.** Written to one reader, in the second person. Structure:
-the problem they have, what you do about it, one piece of proof with a number,
-what to do next. Under 1,400 characters even though the limit is 2,600.
+**3. Info, der Rest.** An einen einzigen Leser gerichtet, direkt angesprochen.
+Aufbau: sein Problem, was du dagegen tust, ein Beleg mit Zahl, der nächste
+Schritt. Unter 1.400 Zeichen, auch wenn 2.600 erlaubt sind.
 
-**4. Featured.** Three items: the best post, the proof asset, the way to
-contact. An empty featured section is eight points and the only place on the
-profile you fully control.
+**4. Im Fokus.** Drei Einträge: der beste Post, ein Beleg (Fallstudie,
+Referenz, Ergebnis), der Weg zum Kontakt. Ein leerer Bereich „Im Fokus“ kostet
+acht Punkte und ist die einzige Stelle im Profil, die du komplett selbst
+bestimmst.
 
-**5. Experience.** Each role gets one line of scope and two to three bullets
-that are outcomes with numbers, not duties. Cut anything older than ten years
-to a single line.
+**5. Berufserfahrung.** Jede Station bekommt eine Zeile zum
+Verantwortungsbereich und zwei bis drei Stichpunkte mit Ergebnissen und
+Zahlen, nicht mit Aufgaben. Alles, was älter als zehn Jahre ist, auf eine
+Zeile kürzen.
 
-**6. Banner.** One sentence of positioning and one way to reach you. The
-default blue gradient is the clearest signal on the page that nobody is home.
+**6. Hintergrundbild.** Ein Satz Positionierung und ein Weg, dich zu
+erreichen. Der Standard-Farbverlauf in Blau ist das deutlichste Zeichen auf
+der Seite, dass hier niemand zu Hause ist.
 
-## Output
+## Ausgabe
 
-Score table, then the rewrites as copy-ready blocks in fix-first order, each
-one already run through `/li-human`. Re-score at the end and show the delta
-honestly - if the rewrite gets to 88 and not 98, say 88, and say what the
-remaining points need (usually recommendations, a real banner and posting
-history, none of which a rewrite can create).
+Erst die Bewertungstabelle, dann die neuen Texte als Blöcke zum Kopieren, in
+der Reihenfolge, in der sie behoben werden sollten, jeder schon durch
+`/li-human` gelaufen. Am Ende neu bewerten und den Unterschied ehrlich
+zeigen: Kommt die Überarbeitung auf 88 und nicht auf 98, sag 88 und sag, was
+für die restlichen Punkte fehlt. Meist sind das Empfehlungen, ein echtes
+Hintergrundbild und eine Posting-Historie, und nichts davon lässt sich
+herbeischreiben.
 
-Nothing is saved to LinkedIn by this skill. The user pastes each section in.
+Dieser Skill speichert nichts auf LinkedIn. Der Nutzer fügt jeden Abschnitt
+selbst ein.
